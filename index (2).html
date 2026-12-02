@@ -1,0 +1,4155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"/>
+<title>Jelajah Sistem Operasi - Media Pembelajaran TKJ</title>
+<style>
+:root {
+  --brown: #5a341c;
+  --brown-soft: #784b2c;
+  --cream: #fcf7eb;
+  --cream-warm: #f5ebd6;
+  --gold: #eab349;
+  --green: #25733e;
+  --green-dark: #184e29;
+  --teal: #2b6777;
+  --teal-bg: #e7f2f5;
+  --teal-border: #6ba0ae;
+  --ink: #2c2018;
+  --ink-muted: #5e4a3b;
+  --border: #7b4a24;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  width: 100%;
+  min-height: 100%;
+}
+body {
+  margin: 0;
+  width: 100%;
+  min-height: 100dvh;
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: #315c43;
+  overflow-x: hidden;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, .node-step, .level-badge {
+  font-family: "Fredoka", "DM Sans", sans-serif;
+  letter-spacing: 0.01em;
+}
+button, input, select {
+  font: inherit;
+}
+
+/* Styling Ikon SVG kustom dari folder icons/ */
+.ui-icon {
+  display: inline-block;
+  width: 1.35em;
+  height: 1.35em;
+  min-width: 20px;
+  min-height: 20px;
+  vertical-align: -0.25em;
+  object-fit: contain;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+h1 .ui-icon,
+h2 .ui-icon {
+  width: 1.35em;
+  height: 1.35em;
+  min-width: 28px;
+  min-height: 28px;
+}
+h3 .ui-icon,
+.sim-header-row h3 .ui-icon {
+  width: 1.3em;
+  height: 1.3em;
+  min-width: 24px;
+  min-height: 24px;
+}
+button .ui-icon,
+.level-nav a .ui-icon {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+}
+.stat-pill .ui-icon,
+.level-badge .ui-icon,
+.badge-chip .ui-icon,
+.status-pill .ui-icon,
+.node-stars .ui-icon {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  min-height: 18px;
+}
+.ui-icon-lg {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  vertical-align: middle;
+}
+.ui-icon-xl {
+  width: 76px;
+  height: 76px;
+  min-width: 76px;
+  min-height: 76px;
+  vertical-align: middle;
+}
+.primary .ui-icon,
+.sim-tab.active .ui-icon,
+.understood-btn.checked .ui-icon {
+  background: #ffffff;
+  border-radius: 50%;
+  padding: 2px;
+}
+
+button {
+  cursor: pointer;
+  min-height: 46px;
+  border: 2px solid #6a381c;
+  border-radius: 12px;
+  padding: 10px 18px;
+  font-weight: 700;
+  background: #f5aa28;
+  color: #3d2210;
+  box-shadow: 0 3px 0 #6a381c;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 #6a381c;
+}
+button:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #6a381c;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+button.primary {
+  background: var(--green);
+  color: #ffffff;
+  border-color: var(--green-dark);
+  box-shadow: 0 3px 0 var(--green-dark);
+}
+button.primary:hover:not(:disabled) {
+  background: #2b8547;
+  box-shadow: 0 4px 0 var(--green-dark);
+}
+button.secondary {
+  background: #ebd3aa;
+  color: #4a2f18;
+  border-color: #7c512b;
+  box-shadow: 0 3px 0 #7c512b;
+}
+button.hint-btn {
+  background: #fdf2c7;
+  color: #5c3b07;
+  border-color: #b7791f;
+  box-shadow: 0 2px 0 #b7791f;
+  min-height: 42px;
+  padding: 7px 13px;
+  font-size: 0.9rem;
+}
+
+/* Latar layar & gambar responsif */
+.screen {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100dvh;
+  padding: 28px clamp(12px, 3vw, 32px);
+  overflow: hidden;
+}
+.screen-bg {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  min-width: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  z-index: -2;
+  pointer-events: none;
+}
+.screen::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  background: rgba(18, 38, 22, 0.24);
+  z-index: -1;
+  pointer-events: none;
+}
+.screen.bg-fallback {
+  background: #9ec585;
+}
+#map.bg-fallback {
+  background: #87b4d4;
+}
+
+/* Mode multi-halaman */
+body:not(.logged-in) #appHeader,
+body:not(.logged-in) .page-section { display: none !important; }
+body.logged-in #login { display: none !important; }
+.screen:not(.active) { display: none !important; }
+.screen.page-section.active {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  min-height: calc(100dvh - var(--app-header-height, 140px));
+  height: calc(100dvh - var(--app-header-height, 140px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-bottom: 0;
+  padding: clamp(16px, 3vh, 28px) clamp(12px, 3vw, 28px) 36px;
+  scrollbar-width: thin;
+}
+.screen.page-section.active::-webkit-scrollbar { width: 8px; }
+.screen.page-section.active::-webkit-scrollbar-thumb { background: #b98a50; border-radius: 20px; }
+body.logged-in { overflow: hidden; }
+body.logged-in .app-header { position: relative; }
+body:not(.logged-in) { overflow-y: auto; }
+
+/* Login */
+#login {
+  width: 100vw;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 4vw, 32px);
+}
+#login .panel {
+  width: min(640px, 100%);
+  background: var(--cream);
+  border: 4px solid var(--border);
+  padding: clamp(24px, 4vw, 40px);
+}
+#login h1 {
+  font-size: clamp(1.9rem, 4.5vw, 2.8rem);
+  color: var(--brown);
+  margin-bottom: 6px;
+}
+#login .subtitle {
+  font-size: 1.08rem;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+.form {
+  width: min(460px, 100%);
+  margin: 22px auto 12px;
+  display: grid;
+  gap: 16px;
+}
+.form label {
+  display: grid;
+  gap: 6px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #362214;
+}
+.form input {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  font-size: 1.05rem;
+  font-weight: 500;
+  border: 2px solid #8a643e;
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--ink);
+}
+.form input::placeholder {
+  color: #8c7865;
+  font-weight: 400;
+}
+.form input:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(37, 115, 62, 0.2);
+}
+#login .form button {
+  min-height: 56px;
+  font-size: 1.12rem;
+  background: var(--green);
+  color: #ffffff;
+  border: 2px solid var(--green-dark);
+  box-shadow: 0 4px 0 var(--green-dark);
+  margin-top: 6px;
+}
+
+/* Sticky Header */
+.app-header {
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(252, 247, 235, 0.98);
+  border-bottom: 3px solid var(--border);
+  padding: 10px clamp(12px, 3vw, 28px);
+  box-shadow: 0 4px 14px rgba(30, 18, 8, 0.16);
+}
+body.logged-in .app-header {
+  display: block;
+}
+.header-inner {
+  max-width: 960px;
+  margin: 0 auto;
+}
+.topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.topline strong {
+  font-family: "Fredoka", sans-serif;
+  color: var(--brown);
+  font-size: 1.12rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.student-pill {
+  background: var(--cream-warm);
+  border: 1.5px solid #c5a173;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: #4d311a;
+}
+.progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-top: 6px;
+  color: var(--ink-muted);
+}
+.game-stats {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.stat-pill {
+  background: #fdf0c7;
+  border: 1.5px solid #d49d35;
+  padding: 2px 10px;
+  border-radius: 999px;
+  color: #70450b;
+  font-weight: 700;
+  font-size: 0.84rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.streak-pill {
+  background: #fde5d8;
+  border-color: #d96b27;
+  color: #7c2d12;
+}
+.global-progress {
+  height: 9px;
+  border-radius: 20px;
+  background: #e5d2b3;
+  overflow: hidden;
+  margin: 6px 0 9px;
+}
+.global-progress > div {
+  height: 100%;
+  width: 0%;
+  background: var(--green);
+  transition: width 0.3s ease;
+}
+.menu-toggle {
+  display: none;
+  margin: 7px 0 2px;
+  padding: 8px 14px;
+  min-height: 42px;
+}
+.level-nav {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: thin;
+}
+.level-nav a {
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 5px 13px;
+  min-height: 38px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  border: 1.5px solid #c5a173;
+  background: var(--cream-warm);
+  color: #4a311c;
+  transition: 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.level-nav a.active-nav {
+  background: #ffcf6e;
+  border-color: #9e6514;
+  color: #3d2308;
+}
+.level-nav a.done-nav {
+  background: #e0f3e1;
+  border-color: #4f9959;
+  color: #1c5426;
+}
+.level-nav a.locked-nav {
+  background: #e9e2d8;
+  border-color: #bfb5a8;
+  color: #7c7265;
+  opacity: 0.78;
+}
+
+/* Panel Utama */
+.panel {
+  position: relative;
+  z-index: 2;
+  width: min(920px, 100%);
+  margin: 0 auto;
+  padding: clamp(20px, 3.5vw, 36px);
+  background: rgba(252, 247, 235, 0.98);
+  border: 3px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 8px 0 rgba(56, 34, 18, 0.22), 0 16px 32px rgba(24, 15, 7, 0.22);
+}
+h1, h2, h3 {
+  color: var(--brown);
+  line-height: 1.25;
+}
+h1, h2 {
+  text-align: center;
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+h1 {
+  font-size: clamp(1.65rem, 3.8vw, 2.4rem);
+}
+h2 {
+  font-size: clamp(1.3rem, 2.8vw, 1.8rem);
+}
+.subtitle {
+  text-align: center;
+  color: var(--ink-muted);
+  max-width: 680px;
+  margin: 0 auto 18px;
+  font-size: 1rem;
+}
+.level-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1.5px solid #dec6a0;
+}
+.level-badge {
+  background: var(--cream-warm);
+  border: 1.5px solid #c39b66;
+  color: #5b381d;
+  font-weight: 700;
+  padding: 4px 13px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.level-topbar button {
+  min-height: 40px;
+  padding: 6px 14px;
+  font-size: 0.9rem;
+}
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 3vw, 26px);
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  text-align: center;
+}
+.welcome-characters {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 20px);
+  padding: 4px 8px;
+  flex-shrink: 0;
+}
+.mascot.character, .character {
+  display: block;
+  width: auto;
+  height: clamp(92px, 14vw, 128px);
+  max-width: 145px;
+  object-fit: contain;
+  object-position: center bottom;
+  flex: 0 0 auto;
+  margin: 0 auto;
+  filter: drop-shadow(0 4px 0 rgba(50, 30, 15, 0.2));
+  animation: floatMascot 3s ease-in-out infinite;
+}
+@keyframes floatMascot {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+.small, footer {
+  color: var(--ink-muted);
+  font-size: 0.92rem;
+}
+footer {
+  text-align: center;
+  margin-top: 18px;
+}
+
+/* Badge / Lencana Tray */
+.badge-shelf {
+  background: var(--cream-warm);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin: 16px 0;
+}
+.badge-shelf-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  color: var(--brown);
+}
+.badge-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.badge-chip {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1.5px solid #cbbba2;
+  background: #f3ece0;
+  color: #6f6557;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.badge-chip.earned {
+  background: #e1f5e3;
+  border-color: #3d8e4a;
+  color: #195224;
+  font-weight: 700;
+}
+
+/* Peta Jalur Petualangan (5 Node) */
+.adventure-trail {
+  position: relative;
+  max-width: 800px;
+  margin: 22px auto 14px;
+  padding: 12px 8px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 34px;
+}
+.trail-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.mapnode {
+  position: relative;
+  z-index: 1;
+  background: #fff6e3;
+  border: 3px solid #c99c63;
+  border-radius: 18px;
+  padding: 18px 14px 15px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 4px 0 #8a6139;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.mapnode.active-node {
+  background: #fffbeb;
+  border-color: #dfa028;
+  box-shadow: 0 4px 0 #9f6712, 0 0 0 3px rgba(234, 179, 73, 0.35);
+}
+.mapnode.done {
+  background: #ebf7e9;
+  border-color: #4e9a59;
+  box-shadow: 0 4px 0 #2e6b37;
+}
+.mapnode.locked {
+  background: #eee7dc;
+  border-color: #b8aea0;
+  box-shadow: 0 3px 0 #857c70;
+  opacity: 0.85;
+}
+.node-step {
+  position: absolute;
+  top: -11px;
+  left: 14px;
+  background: var(--brown);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+.mapnode .ico {
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mapnode b {
+  font-size: 1.05rem;
+  color: #3f2614;
+}
+.status-pill {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #f5dfb5;
+  color: #5c3a18;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.mapnode.done .status-pill {
+  background: #ccebd0;
+  color: #1d5727;
+}
+.mapnode.locked .status-pill {
+  background: #e0d8cc;
+  color: #5f574d;
+}
+.node-stars {
+  font-size: 0.88rem;
+  color: #8f5d08;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.dora-marker-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #ffefc4;
+  border: 1.5px solid #d48c1c;
+  border-radius: 12px;
+  padding: 4px 11px;
+  margin-top: 2px;
+}
+.dora-marker {
+  display: block;
+  width: auto;
+  height: 38px;
+  max-width: 42px;
+  object-fit: contain;
+  animation: floatMascot 1.8s ease-in-out infinite;
+}
+.dora-marker-wrap span {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #6e410d;
+}
+.mapnode button {
+  min-height: 40px;
+  padding: 6px 14px;
+  font-size: 0.9rem;
+  margin-top: 2px;
+}
+
+/* Status Terkunci */
+.level-locked .panel {
+  display: none !important;
+}
+.lock-banner {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 22px 18px;
+  background: rgba(252, 247, 235, 0.97);
+  border: 2px solid #9c6e34;
+  border-radius: 16px;
+  text-align: center;
+  color: #593818;
+  font-weight: 700;
+  font-size: 1.02rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Kartu Materi & Visual Pendukung */
+.content, .material-card p, .material-card li {
+  line-height: 1.65;
+  font-size: 1rem;
+  font-weight: 400;
+}
+.note {
+  background: #fdf0cc;
+  border-left: 4px solid #dfa028;
+  padding: 13px 16px;
+  border-radius: 10px;
+  margin: 14px 0;
+}
+.cards-grid {
+  display: grid;
+  gap: 20px;
+  margin-top: 16px;
+}
+.material-card {
+  background: #fffefb;
+  border: 2px solid #d8bc94;
+  border-radius: 16px;
+  padding: 22px;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.material-card.card-done {
+  border-color: #4e9a59;
+  background: #f7fcf6;
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.card-head h3 {
+  margin: 0;
+  font-size: 1.22rem;
+}
+.card-tag {
+  background: var(--cream-warm);
+  color: #63401f;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 3px 11px;
+  border-radius: 999px;
+}
+.visual-box {
+  margin: 12px 0 14px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #f7eedc;
+  overflow-x: auto;
+}
+.flow-diagram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-weight: 700;
+  color: #2f4d28;
+}
+.flow-step {
+  background: #ffffff;
+  border: 1.5px solid #84a97a;
+  border-radius: 10px;
+  padding: 7px 12px;
+  text-align: center;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.flow-arrow {
+  font-size: 1.05rem;
+  color: #9e6722;
+  font-weight: 700;
+}
+.timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+.timeline-item {
+  background: #ffffff;
+  border-top: 3px solid #dfa028;
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+  font-size: 0.88rem;
+}
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+.icon-pill {
+  background: #ffffff;
+  border: 1.5px solid #d2b488;
+  border-radius: 10px;
+  padding: 9px 10px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.layer-stack {
+  max-width: 460px;
+  margin: 0 auto;
+  display: grid;
+  gap: 6px;
+}
+.layer-bar {
+  padding: 9px 12px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.cmd-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 0.92rem;
+}
+.cmd-table th, .cmd-table td {
+  border: 1px solid #dec8a4;
+  padding: 8px 11px;
+  text-align: left;
+}
+.cmd-table th {
+  background: var(--brown);
+  color: #ffffff;
+  font-weight: 600;
+}
+.cmd-table code {
+  background: #f4ead8;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-weight: 600;
+  color: #5a2e12;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+}
+
+/* Aktivitas Mikro di Tiap Kartu Materi */
+.micro-act {
+  margin-top: 14px;
+  padding: 15px;
+  border-radius: 12px;
+  background: #f9f1e1;
+  border-left: 4px solid #c99c63;
+}
+.scenario-tag {
+  display: inline-block;
+  background: var(--teal-bg);
+  color: var(--teal);
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.act-prompt {
+  font-weight: 600;
+  color: var(--ink);
+  margin: 4px 0 10px;
+  font-size: 0.96rem;
+}
+.act-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.act-pill-btn {
+  min-height: 42px;
+  padding: 8px 14px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  background: #ffffff;
+  color: var(--ink);
+  border: 1.5px solid #b68c58;
+  box-shadow: 0 2px 0 #b68c58;
+}
+.act-pill-btn.selected {
+  background: #fde68a;
+  border-color: #b45309;
+  font-weight: 700;
+}
+.act-input {
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1.5px solid #8c6239;
+  border-radius: 10px;
+  background: #ffffff;
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--ink);
+  min-width: 190px;
+}
+.hint-box {
+  margin-top: 8px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: #fffbeb;
+  border-left: 3px solid #d97706;
+  color: #78350f;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.act-fb {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.93rem;
+  font-weight: 600;
+}
+.act-fb.ok {
+  background: #e1f6e6;
+  color: #14532d;
+  border: 1.5px solid #5bb872;
+}
+.act-fb.err {
+  background: #fee4e2;
+  color: #7f1d1d;
+  border: 1.5px solid #e57373;
+}
+
+.understood-btn {
+  width: 100%;
+  margin-top: 14px;
+  background: var(--cream-warm);
+  color: #472d18;
+  border: 1.5px solid #9c7548;
+  box-shadow: 0 2px 0 #9c7548;
+}
+.understood-btn.checked {
+  background: var(--green);
+  color: #ffffff;
+  border-color: var(--green-dark);
+  box-shadow: 0 2px 0 var(--green-dark);
+}
+.next-card-btn {
+  width: 100%;
+  margin-top: 8px;
+  min-height: 40px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Tab & Kontainer Simulasi */
+.sim-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 18px;
+}
+.sim-tab {
+  min-height: 46px;
+  padding: 9px 12px;
+  font-size: 0.93rem;
+  background: var(--cream-warm);
+  color: #4a2e16;
+  border: 1.5px solid #a97b49;
+  box-shadow: 0 2px 0 #a97b49;
+}
+.sim-tab.active {
+  background: var(--green);
+  color: #ffffff;
+  border-color: var(--green-dark);
+  box-shadow: 0 3px 0 var(--green-dark);
+}
+.sim-box {
+  background: #fffefb;
+  border: 2px solid #cfa875;
+  border-radius: 16px;
+  padding: 20px;
+}
+.sim-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.sim-header-row h3 {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.part-card {
+  border: 1.5px solid #bfa074;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 8px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.part-card.danger-data {
+  border-left: 5px solid #dc2626;
+}
+.part-card.safe-target {
+  border-left: 5px solid #16a34a;
+}
+
+/* Terminal Tiruan Aman */
+.term-shell {
+  background: #182024;
+  color: #e5f3ea;
+  border: 2px solid #374151;
+  border-radius: 12px;
+  padding: 14px;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+}
+.term-log {
+  max-height: 230px;
+  overflow-y: auto;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  margin-bottom: 10px;
+  white-space: pre-wrap;
+}
+.term-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.term-prompt {
+  color: #4ade80;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.term-input {
+  flex: 1 1 200px;
+  min-height: 42px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1.5px solid #4b5563;
+  background: #0f1417;
+  color: #f9fafb;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+/* Simulasi Konsep OS & RAM */
+.layer-interactive-btn {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #8c6239;
+  background: #fff9ec;
+  color: var(--ink);
+  box-shadow: 0 2px 0 #8c6239;
+  font-weight: 600;
+}
+.layer-interactive-btn.selected-layer {
+  background: #fef08a;
+  border-color: #b45309;
+  font-weight: 700;
+}
+.ram-meter-wrap {
+  margin: 10px 0;
+  background: #e5e7eb;
+  border-radius: 999px;
+  height: 18px;
+  overflow: hidden;
+}
+.ram-meter-fill {
+  height: 100%;
+  width: 25%;
+  background: #16a34a;
+  transition: width 0.25s, background-color 0.25s;
+}
+
+/* Pre-test Card di Level Petunjuk */
+.pretest-box {
+  background: var(--teal-bg);
+  border: 2px solid var(--teal-border);
+  border-radius: 16px;
+  padding: 18px;
+  margin-top: 18px;
+}
+.pretest-box h3 {
+  margin-top: 0;
+  color: var(--teal);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pretest-question {
+  background: #ffffff;
+  border: 1.5px solid #b8d8e0;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.pretest-question p {
+  margin: 0 0 10px;
+  font-weight: 700;
+  color: #1f4954;
+}
+.pretest-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 640px) {
+  .pretest-options {
+    grid-template-columns: 1fr;
+  }
+}
+.pretest-options button {
+  background: #ffffff;
+  color: var(--ink);
+  border: 1.5px solid #8bb8c4;
+  box-shadow: 0 2px 0 #8bb8c4;
+  text-align: left;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: 10px 13px;
+  font-size: 0.94rem;
+  font-weight: 500;
+}
+.pretest-options button[aria-pressed="true"] {
+  background: #fde047 !important;
+  color: #422006 !important;
+  border-color: #ca8a04 !important;
+  box-shadow: 0 2px 0 #ca8a04 !important;
+  font-weight: 700;
+}
+.pretest-options button.pretest-correct {
+  background: #dcfce7 !important;
+  color: #14532d !important;
+  border-color: #16a34a !important;
+  box-shadow: 0 2px 0 #16a34a !important;
+  opacity: 1 !important;
+}
+.pretest-options button.pretest-wrong {
+  background: #fee2e2 !important;
+  color: #7f1d1d !important;
+  border-color: #dc2626 !important;
+  box-shadow: 0 2px 0 #dc2626 !important;
+  opacity: 1 !important;
+}
+
+/* Video */
+.video-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 3px solid var(--border);
+  background: #111827;
+}
+
+/* Kuis & Hasil */
+.progress {
+  height: 12px;
+  background: #e8d8be;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 14px 0;
+}
+.bar {
+  height: 100%;
+  width: 0;
+  background: var(--green);
+  transition: width 0.3s;
+}
+.question {
+  font-size: clamp(1.06rem, 2.3vw, 1.26rem);
+  font-weight: 700;
+  margin: 16px 0;
+  color: #382213;
+}
+.answers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.answer {
+  background: #ffffff;
+  border: 1.5px solid #cfa97a;
+  color: var(--ink);
+  box-shadow: 0 2px 0 #cfa97a;
+  text-align: left;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: 12px 14px;
+  line-height: 1.5;
+  font-weight: 500;
+  font-size: 0.96rem;
+}
+.opt-label {
+  font-weight: 700;
+  flex-shrink: 0;
+  color: inherit;
+}
+.opt-text {
+  flex: 1 1 auto;
+}
+.answer.correct {
+  background: #e1f6e3;
+  border-color: #3d8e4a;
+  box-shadow: 0 2px 0 #3d8e4a;
+  font-weight: 600;
+}
+.answer.wrong {
+  background: #ffe4e0;
+  border-color: #c95849;
+  box-shadow: 0 2px 0 #c95849;
+}
+.feedback {
+  padding: 13px 15px;
+  border-radius: 10px;
+  margin-top: 14px;
+  display: none;
+}
+.feedback.show {
+  display: block;
+}
+.good {
+  background: #e1f5df;
+  color: #1c5426;
+  border: 1.5px solid #75b87e;
+}
+.bad {
+  background: #ffe6df;
+  color: #7d251b;
+  border: 1.5px solid #dc867a;
+}
+.score {
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--green);
+}
+.code-proof {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+.weak-topic-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 6px 4px 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #fef3c7;
+  border: 1.5px solid #d97706;
+  color: #78350f;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+#review {
+  max-height: 420px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.inline-toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3000;
+  background: #2b1e16;
+  color: var(--cream);
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  padding: 11px 18px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  max-width: min(92vw, 520px);
+  text-align: center;
+}
+
+/* Konfeti */
+.confetti-bit {
+  position: fixed;
+  top: -16px;
+  width: 10px;
+  height: 16px;
+  z-index: 2500;
+  pointer-events: none;
+  animation: confettiFall 2.6s linear forwards;
+}
+@keyframes confettiFall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .mascot.character, .character, .dora-marker, .confetti-bit { animation: none !important; }
+  button, .global-progress > div, .bar, .ram-meter-fill { transition: none !important; }
+}
+
+/* Responsivitas HP, Tablet, Laptop */
+@media (max-width: 720px) {
+  .act-input, .term-input, .form input { font-size: 16px; }
+  .app-header { padding: 8px 10px; }
+  .menu-toggle { display: flex; width: 100%; }
+  .level-nav { display: none; flex-direction: column; align-items: stretch; gap: 6px; padding: 8px 0 2px; }
+  .app-header.menu-open .level-nav { display: flex; }
+  .level-nav a { width: 100%; justify-content: flex-start; border-radius: 10px; padding: 9px 12px; }
+  .screen.page-section.active {
+    height: calc(100dvh - var(--app-header-height, 190px));
+    min-height: 300px;
+    padding: 14px 10px 26px;
+  }
+  .hero { flex-direction: column; text-align: center; gap: 12px; }
+  .mascot.character, .character {
+    height: clamp(86px, 21vw, 108px);
+    max-width: 120px;
+  }
+  .adventure-trail {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    max-width: 420px;
+  }
+  .trail-svg { display: none; }
+  .sim-tabs { grid-template-columns: 1fr; }
+  .answers { grid-template-columns: 1fr; }
+  .term-input-row {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .term-input-row button { width: 100%; }
+}
+@media (max-width: 480px) {
+  .panel { padding: 18px 13px; border-radius: 16px; }
+  .mascot.character, .character { height: 82px; max-width: 100px; }
+  .material-card, .sim-box { padding: 14px 12px; }
+  .stat-pill { font-size: 0.78rem; padding: 2px 7px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HALAMAN LOGIN -->
+<section class="screen active" id="login">
+  <img alt="Ilustrasi padang rumput dan bunga untuk latar permainan" aria-hidden="true" class="screen-bg" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('bg-fallback')" src="img/bg-padang.jpg"/>
+  <div class="panel">
+    <div class="hero">
+      <img alt="Boots, maskot monyet penjelajah" class="mascot character" loading="lazy" src="img/boots.png"/>
+      <div>
+        <h1>Jelajah Sistem Operasi</h1>
+        <p class="subtitle">Media pembelajaran interaktif Sistem Operasi untuk siswa SMK</p>
+      </div>
+    </div>
+    <div class="form">
+      <label for="username">Nama Lengkap
+        <input id="username" placeholder="Tuliskan nama lengkap kamu" required=""/>
+      </label>
+      <label for="classroom">Kelas
+        <input id="classroom" onkeydown="if(event.key==='Enter') loginGame()" placeholder="Contoh: X TKJ 1" required=""/>
+      </label>
+      <div class="act-fb err" id="loginError" style="display:none;margin-top:0"></div>
+      <button class="primary" onclick="loginGame()" type="button">Mulai Petualangan</button>
+    </div>
+    <p class="small" style="text-align:center">Isi nama dan kelas untuk membuka peta belajar.</p>
+  </div>
+</section>
+
+<!-- HEADER STICKY: PROGRES, XP, STREAK & NAVIGASI -->
+<header aria-label="Navigasi dan progres petualangan" class="app-header" id="appHeader">
+  <div class="header-inner">
+    <div class="topline">
+      <strong><img src="icons/map-location-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/> Jelajah Sistem Operasi</strong>
+      <span class="student-pill" id="studentBadge">Petualang</span>
+    </div>
+    <div class="progress-meta">
+      <span>Progres Belajar: <b id="progressPercent">0%</b></span>
+      <div class="game-stats">
+        <span class="stat-pill" id="xpCount"><img src="icons/award-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/> 0 XP</span>
+        <span class="stat-pill streak-pill" id="streakCount"><img src="icons/star-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/> Streak 0</span>
+        <span class="stat-pill" id="starCount"><img src="icons/star-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/> 0 / 6 Bintang</span>
+      </div>
+    </div>
+    <div class="global-progress"><div id="globalProgressBar"></div></div>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="levelNav" onclick="toggleLevelMenu()">
+      <img src="icons/map-location-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/> Menu Belajar
+    </button>
+    <nav class="level-nav" id="levelNav" aria-label="Navigasi halaman belajar">
+      <a data-nav="map" href="#map"><img src="icons/map-location-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/> Peta</a>
+      <a data-nav="guide" href="#guide">1. Petunjuk</a>
+      <a data-nav="material" href="#material">2. Materi</a>
+      <a data-nav="simulation" href="#simulation">3. Simulasi</a>
+      <a data-nav="video" href="#video">4. Video</a>
+      <a data-nav="quiz" href="#quiz">5. Kuis</a>
+    </nav>
+  </div>
+</header>
+
+<!-- BAGIAN 0: PETA PETUALANGAN (MENU UTAMA) -->
+<section class="screen page-section" id="map">
+  <img alt="Peta petualangan dengan jalan setapak berkelok" aria-hidden="true" class="screen-bg" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('bg-fallback')" src="img/bg-peta.jpg"/>
+  <div class="panel">
+    <div class="hero">
+      <div class="welcome-characters">
+        <img alt="Dora, sahabat penjelajah" class="character" loading="lazy" src="img/dora.png"/>
+        <img alt="Boots, maskot monyet penjelajah" class="character" loading="lazy" src="img/boots.png"/>
+      </div>
+      <div>
+        <h2><img src="icons/map-location-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/> Peta Petualangan</h2>
+        <p class="subtitle">Halo, <b id="hello">Petualang</b>! Selesaikan setiap pos secara berurutan untuk mengumpulkan <b>6 bintang</b>, XP, dan lencana keahlian.</p>
+      </div>
+    </div>
+
+    <div class="adventure-trail" id="mapgrid"></div>
+
+    <div class="badge-shelf" aria-label="Koleksi lencana petualangan">
+      <div class="badge-shelf-title"><img src="icons/award-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/> Lencana Keahlian TKJ:</div>
+      <div class="badge-list" id="badgeList"></div>
+    </div>
+
+    <div class="row">
+      <button id="sfxBtn" onclick="toggleSfx()" type="button"><img src="icons/volume-full-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/> Efek Suara: ON</button>
+      <button id="musicBtn" onclick="toggleMusic()" type="button"><img src="icons/music-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/> Musik Latar: OFF</button>
+      <button class="secondary" onclick="restartAll()" type="button"><img src="icons/rotate-ccw-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/> Ganti Siswa</button>
+    </div>
+    <footer>Jelajah Sistem Operasi • Teknik Komputer dan Jaringan</footer>
+  </div>
+</section>
+
+<!-- LEVEL 1: PETUNJUK -->
+<section class="screen page-section level-locked" id="guide">
+  <img alt="Ilustrasi hutan petualangan" aria-hidden="true" class="screen-bg" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('bg-fallback')" src="img/bg-hutan.jpg"/>
+  <div class="panel">
+    <div class="level-topbar">
+      <span class="level-badge">Pos 1 • Petunjuk (1 <img src="icons/star-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/>)</span>
+      <button class="secondary" onclick="goMenu()" type="button"><img src="icons/map-location-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/> Kembali ke Peta</button>
+    </div>
+    <h2><img src="icons/file-text-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/> Alur &amp; Aturan Belajar</h2>
+    <div class="content">
+      <ol>
+        <li>Ikuti jalur belajar dari Pos 1 sampai Pos 5 secara berurutan.</li>
+        <li>Pelajari materi inti, kerjakan studi kasus singkat, praktikkan simulasi, lalu tonton video pembelajaran.</li>
+        <li>Kerjakan pre-test diagnostik (5 soal) di bawah ini sebelum masuk ke materi, dan 20 soal post-test di akhir sesi (5 poin per soal).</li>
+        <li>Perhatikan pembahasan pada setiap soal untuk memahami konsep yang masih keliru.</li>
+        <li>Skor maksimal kuis utama adalah 100 poin.</li>
+      </ol>
+      <div class="note"><b>Catatan:</b> Siapkan buku catatan untuk mencatat perintah dasar terminal dan urutan partisi sebelum masuk ke simulasi.</div>
+      <div class="pretest-box" id="pretestBox">
+        <h3>Pre-Test Diagnostik (5 Soal)</h3>
+        <p class="small">Ukur pemahaman awalmu sebelum membaca materi. Jawaban akan dikunci setelah dikirim.</p>
+        <div id="pretestQuestions"></div>
+        <div class="act-controls">
+          <button class="primary" id="submitPretestBtn" onclick="submitPretest()" type="button">Kirim Jawaban Pre-Test</button>
+          <span id="pretestSummary" aria-live="polite" style="font-weight:700;color:#1f4954"></span>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <button class="primary" id="btnCompleteGuide" onclick="completeNode(0)" type="button">Lanjut ke Materi Sistem Operasi</button>
+    </div>
+  </div>
+</section>
+
+<!-- LEVEL 2: MATERI (8 KARTU PENDEK + VISUAL + AKTIVITAS INTERAKTIF) -->
+<section class="screen page-section level-locked" id="material">
+  <img alt="Ilustrasi hutan petualangan" aria-hidden="true" class="screen-bg" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('bg-fallback')" src="img/bg-hutan.jpg"/>
+  <div class="panel">
+    <div class="level-topbar">
+      <span class="level-badge">Pos 2 • Materi (1 <img src="icons/star-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/>)</span>
+      <button class="secondary" onclick="goMenu()" type="button"><img src="icons/map-location-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/> Kembali ke Peta</button>
+    </div>
+    <h2><img src="icons/open-book-book-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/> Materi Sistem Operasi</h2>
+    <p class="subtitle">Pelajari ke-8 topik di bawah ini, kerjakan latihan kasusnya, lalu klik tombol <b>"Tandai Selesai"</b> di tiap bagian.</p>
+
+    <div class="cards-grid" id="materialCards">
+      <!-- Kartu 1 -->
+      <article class="material-card" data-card="0">
+        <div class="card-head">
+          <h3>1. Pengertian Sistem Operasi</h3>
+          <span class="card-tag">Bagian 1 dari 8</span>
+        </div>
+        <div class="visual-box">
+          <div class="flow-diagram">
+            <div class="flow-step">Pengguna</div>
+            <span class="flow-arrow">&harr;</span>
+            <div class="flow-step">Aplikasi</div>
+            <span class="flow-arrow">&harr;</span>
+            <div class="flow-step" style="background:#fff4d4;border-color:#d89726">Sistem Operasi</div>
+            <span class="flow-arrow">&harr;</span>
+            <div class="flow-step">Perangkat Keras</div>
+          </div>
+        </div>
+        <p>Sistem operasi (Operating System/OS) adalah perangkat lunak sistem yang mengelola sumber daya perangkat keras serta menjadi penghubung utama antara pengguna, aplikasi, dan komponen fisik komputer.</p>
+        <div class="micro-act">
+          <span class="scenario-tag">Studi Kasus Bengkel PC</span>
+          <p class="act-prompt">Pelanggan bertanya: "Mengapa aplikasi kasir tidak bisa langsung mencetak struk ke printer USB tanpa OS?" Pilih penjelasan yang paling tepat:</p>
+          <div class="act-controls">
+            <button class="act-pill-btn" onclick="checkCard1(this, false)" type="button">Karena OS bertugas mengatur tampilan wallpaper desktop</button>
+            <button class="act-pill-btn" onclick="checkCard1(this, true)" type="button">Karena OS menjembatani komunikasi antara aplikasi dan hardware</button>
+            <button class="hint-btn" onclick="showCardHint(0)" type="button">Bantuan</button>
+          </div>
+          <div class="hint-box" id="hint-0" style="display:none">Perhatikan posisi kotak Sistem Operasi yang berada di tengah antara Aplikasi dan Perangkat Keras.</div>
+          <div class="act-fb" id="fb-0" style="display:none"></div>
+        </div>
+        <button class="understood-btn" onclick="toggleCard(0)" type="button">Tandai Selesai</button>
+      </article>
+
+      <!-- Kartu 2 -->
+      <article class="material-card" data-card="1">
+        <div class="card-head">
+          <h3>2. Sejarah Perkembangan OS</h3>
+          <span class="card-tag">Bagian 2 dari 8</span>
+        </div>
+        <div class="visual-box">
+          <div class="timeline-grid">
+            <div class="timeline-item"><b>1. Generasi Awal</b><br/>Pemrosesan batch sederhana</div>
+            <div class="timeline-item"><b>2. Era Teks (CLI)</b><br/>Perintah ketik berbasis teks</div>
+            <div class="timeline-item"><b>3. Era Grafis (GUI)</b><br/>Windows, macOS, Linux</div>
+            <div class="timeline-item"><b>4. Era Modern</b><br/>Desktop, server, Android &amp; iOS</div>
+          </div>
+        </div>
+        <p>Sistem operasi berkembang dari pemrosesan batch sederhana dan antarmuka baris perintah (CLI) menjadi sistem visual berbasis grafis (GUI) yang lebih mudah dioperasikan, seperti keluarga Windows, Linux, macOS, Android, dan iOS.</p>
+        <div class="micro-act">
+          <span class="scenario-tag">Latihan Konsep</span>
+          <p class="act-prompt">Manakah urutan evolusi antarmuka sistem operasi yang runtut dari masa awal hingga sekarang?</p>
+          <div class="act-controls">
+            <button class="act-pill-btn" onclick="checkCard2(this, false)" type="button">GUI modern &rarr; Era teks CLI &rarr; Batch awal</button>
+            <button class="act-pill-btn" onclick="checkCard2(this, true)" type="button">Batch awal &rarr; Teks (CLI) &rarr; Grafis (GUI) &amp; Modern</button>
+            <button class="hint-btn" onclick="showCardHint(1)" type="button">Bantuan</button>
+          </div>
+          <div class="hint-box" id="hint-1" style="display:none">Lihat urutan kotak nomor 1 sampai 4 pada alur waktu di atas.</div>
+          <div class="act-fb" id="fb-1" style="display:none"></div>
+        </div>
+        <button class="understood-btn" onclick="toggleCard(1)" type="button">Tandai Selesai</button>
+      </article>
+
+      <!-- Kartu 3 -->
+      <article class="material-card" data-card="2">
+        <div class="card-head">
+          <h3>3. Fungsi Utama Sistem Operasi</h3>
+          <span class="card-tag">Bagian 3 dari 8</span>
+        </div>
+        <div class="visual-box">
+          <div class="icon-grid">
+            <div class="icon-pill">Manajemen Proses &amp; CPU</div>
+            <div class="icon-pill">Manajemen Memori &amp; Berkas</div>
+            <div class="icon-pill">Kendali Perangkat I/O</div>
+            <div class="icon-pill">Antarmuka &amp; Keamanan</div>
+          </div>
+        </div>
+        <ul>
+          <li>Mengatur penjadwalan proses dan pembagian waktu kerja CPU.</li>
+          <li>Mengelola alokasi memori (RAM) dan struktur penyimpanan berkas.</li>
+          <li>Mengendalikan perangkat input dan output (keyboard, mouse, printer, penyimpanan).</li>
+          <li>Menyediakan antarmuka pengguna serta hak akses keamanan sistem.</li>
+        </ul>
+        <div class="micro-act">
+          <span class="scenario-tag">Studi Kasus Servis PC</span>
+          <p class="act-prompt">Sebuah PC kasir membuka 5 tab browser sambil mencetak laporan secara bersamaan. Benar atau Salah: pembagian kerja CPU dan RAM agar tidak macet adalah tugas OS?</p>
+          <div class="act-controls">
+            <button class="act-pill-btn" onclick="checkCard3(this, true)" type="button">Benar</button>
+            <button class="act-pill-btn" onclick="checkCard3(this, false)" type="button">Salah</button>
+            <button class="hint-btn" onclick="showCardHint(2)" type="button">Bantuan</button>
+          </div>
+          <div class="hint-box" id="hint-2" style="display:none">Periksa poin pertama dan kedua pada daftar fungsi sistem operasi di atas.</div>
+          <div class="act-fb" id="fb-2" style="display:none"></div>
+        </div>
+        <button class="understood-btn" onclick="toggleCard(2)" type="button">Tandai Selesai</button>
+      </article>
+
+      <!-- Kartu 4 -->
+      <article class="material-card" data-card="3">
+        <div class="card-head">
+          <h3>4. Macam dan Struktur Sistem Operasi</h3>
+          <span class="card-tag">Bagian 4 dari 8</span>
+        </div>
+        <div class="visual-box">
+          <div class="layer-stack">
+            <div class="layer-bar" style="background:#dff2d8">Antarmuka Pengguna (Shell / GUI)</div>
+            <div class="layer-bar" style="background:#fff2cc">Pengelola Proses, Memori &amp; Sistem Berkas</div>
+            <div class="layer-bar" style="background:#ffe0b2">Kernel &amp; Driver Perangkat</div>
+            <div class="layer-bar" style="background:#e3eaf2">Perangkat Keras Komputer</div>
+          </div>
+        </div>
+        <p>Contoh OS populer meliputi Windows, Linux (seperti Debian), macOS, Android, dan iOS. Di balik layarnya, struktur OS tersusun atas kernel sebagai inti sistem, pengelola proses dan memori, sistem berkas, driver perangkat, serta antarmuka pengguna (shell/GUI).</p>
+        <div class="micro-act">
+          <span class="scenario-tag">Latihan Arsitektur</span>
+          <p class="act-prompt">Bagian lapisan struktur mana yang menjadi inti pengatur sumber daya sekaligus jembatan langsung ke perangkat keras?</p>
+          <div class="act-controls">
+            <button class="act-pill-btn" onclick="checkCard4(this, false)" type="button">Antarmuka Pengguna (Shell/GUI)</button>
+            <button class="act-pill-btn" onclick="checkCard4(this, true)" type="button">Kernel &amp; Driver Perangkat</button>
+            <button class="hint-btn" onclick="showCardHint(3)" type="button">Bantuan</button>
+          </div>
+          <div class="hint-box" id="hint-3" style="display:none">Lapisan ini berada tepat di atas Perangkat Keras Komputer pada diagram tumpukan.</div>
+          <div class="act-fb" id="fb-3" style="display:none"></div>
+        </div>
+        <button class="understood-btn" onclick="toggleCard(3)" type="button">Tandai Selesai</button>
+      </article>
+
+      <!-- Kartu 5 -->
+      <article class="material-card" data-card="4">
+        <div class="card-head">
+          <h3>5. Instalasi Windows 7 dan Windows 10</h3>
+          <span class="card-tag">Bagian 5 dari 8</span>
+        </div>
+        <div class="visual-box">
+          <div class="flow-diagram">
+            <div class="flow-step">1. USB/DVD &amp; Backup</div>
+            <span class="flow-arrow">&rarr;</span>
+            <div class="flow-step">2. Atur BIOS/UEFI</div>
+            <span class="flow-arrow">&rarr;</span>
+            <div class="flow-step">3. Bahasa &amp; Partisi</div>
+            <span class="flow-arrow">&rarr;</span>
+            <div class="flow-step">4. Salin &amp; Restart</div>
+            <span class="flow-arrow">&rarr;</span>
+            <div class="flow-step">5. Atur Akun Awal</div>
+          </div>
+        </div>
+        <ol>
+          <li>Siapkan komputer, media instalasi (flashdisk bootable/DVD), dan cadangkan data penting.</li>
+          <li>Masuk ke menu BIOS/UEFI untuk mengatur urutan boot pertama ke media instalasi.</li>
+          <li>Pilih bahasa, format waktu/region, serta tata letak keyboard, lalu klik Install.</li>
+          <li>Tentukan jenis instalasi (Custom) dan pilih partisi sistem tujuan dengan teliti.</li>
+          <li>Tunggu proses penyalinan berkas selesai hingga komputer melakukan restart otomatis.</li>
+          <li>Lengkapi pengaturan akun pengguna, jaringan, dan konfigurasi awal desktop.</li>
+        </ol>
+        <div class="micro-act">
+          <span class="scenario-tag">Prosedur Keselamatan Data</span>
+          <p class="act-prompt">Sebelum memformat partisi saat instalasi ulang Windows pada laptop pelanggan, langkah wajib yang harus dilakukan teknisi adalah:</p>
+          <div class="act-controls">
+            <button class="act-pill-btn" onclick="checkCard5(this, true)" type="button">Mencadangkan (backup) seluruh data penting</button>
+            <button class="act-pill-btn" onclick="checkCard5(this, false)" type="button">Mencabut flashdisk installer saat penyalinan berjalan</button>
+            <button class="hint-btn" onclick="showCardHint(4)" type="button">Bantuan</button>
+          </div>
+          <div class="hint-box" id="hint-4" style="display:none">Periksa langkah pertama pada urutan instalasi Windows di atas.</div>
+          <div class="act-fb" id="fb-4" style="display:none"></div>
+        </div>
+        <button class="understood-btn" onclick="toggleCard(4)" type="button">Tandai Selesai</button>
+      </article>
+
+      <!-- Kartu 6 -->
+      <article class="material-card" data-card="5">
+        <div class="card-head">
+          <h3>6. Instalasi Debian 10</h3>
+          <span class="card-tag">Bagian 6 dari 8</span>
+        </div>
+        <div class="visual-box">
+          <div class="flow-diagram">
+            <div class="flow-step">1. Boot USB/DVD</div>
+            <span class="flow-arrow">&rarr;</span>
+            <div class="flow-step">2. Bahasa &amp; Lokasi</div>
+            <span class="flow-arrow">&rarr;</span>
+            <div class="flow-step">3. Jaringan &amp; Akun</div>
+            <span class="flow-arrow">&rarr;</span>
+            <div class="flow-step">4. Partisi Disk</div>
+            <span class="flow-arrow">&rarr;</span>
+            <div class="flow-step">5. Pasang GRUB</div>
+          </div>
+        </div>
+        <ol>
+          <li>Lakukan booting komputer dari flashdisk atau DVD installer Debian 10.</li>
+          <li>Pilih mode Install atau Graphical Install, lalu tentukan bahasa, lokasi, dan keyboard.</li>
+          <li>Konfigurasi nama host, jaringan, kata sandi root, serta akun pengguna standar.</li>
+          <li>Atur skema partisi penyimpanan (root, swap, home) secara cermat.</li>
+          <li>Pilih paket perangkat lunak yang dibutuhkan, pasang bootloader GRUB, lalu restart.</li>
+        </ol>
+        <div class="micro-act">
+          <span class="scenario-tag">Latihan Server Praktik</span>
+          <p class="act-prompt">Isian singkat: Bootloader yang dipasang pada tahap akhir instalasi Debian agar sistem dapat dimuat saat komputer menyala bernama ... (4 huruf)</p>
+          <div class="act-controls">
+            <input aria-label="Jawaban bootloader Debian" class="act-input" id="ans-5" placeholder="Ketik nama bootloader..."/>
+            <button class="act-pill-btn" onclick="checkCard6()" type="button">Periksa</button>
+            <button class="hint-btn" onclick="showCardHint(5)" type="button">Bantuan</button>
+          </div>
+          <div class="hint-box" id="hint-5" style="display:none">Lihat kotak langkah nomor 5 pada diagram alur instalasi Debian di atas.</div>
+          <div class="act-fb" id="fb-5" style="display:none"></div>
+        </div>
+        <button class="understood-btn" onclick="toggleCard(5)" type="button">Tandai Selesai</button>
+      </article>
+
+      <!-- Kartu 7 -->
+      <article class="material-card" data-card="6">
+        <div class="card-head">
+          <h3>7. Konfigurasi Pasca-Instalasi</h3>
+          <span class="card-tag">Bagian 7 dari 8</span>
+        </div>
+        <div class="visual-box">
+          <div class="icon-grid">
+            <div class="icon-pill">Driver Perangkat Keras</div>
+            <div class="icon-pill">Pembaruan Sistem</div>
+            <div class="icon-pill">Jaringan &amp; Zona Waktu</div>
+            <div class="icon-pill">Keamanan &amp; Aplikasi</div>
+          </div>
+        </div>
+        <p>Setelah instalasi sistem operasi berhasil, teknisi perlu memasang driver perangkat keras, menjalankan pembaruan sistem (update), menyesuaikan resolusi layar, mengatur koneksi jaringan dan zona waktu, serta memasang perangkat lunak keamanan dan aplikasi kerja.</p>
+        <div class="micro-act">
+          <span class="scenario-tag">Studi Kasus Serah Terima Unit</span>
+          <p class="act-prompt">Setelah instalasi selesai, suara speaker belum keluar dan tampilan layar terlihat melebar. Langkah apa yang harus segera dilakukan?</p>
+          <div class="act-controls">
+            <button class="act-pill-btn" onclick="checkCard7(this, true)" type="button">Memasang driver perangkat keras dan pembaruan sistem</button>
+            <button class="act-pill-btn" onclick="checkCard7(this, false)" type="button">Menghapus akun pengguna yang baru dibuat</button>
+            <button class="hint-btn" onclick="showCardHint(6)" type="button">Bantuan</button>
+          </div>
+          <div class="hint-box" id="hint-6" style="display:none">Perangkat keras seperti kartu suara dan kartu grafis membutuhkan perangkat lunak penerjemah agar bekerja normal.</div>
+          <div class="act-fb" id="fb-6" style="display:none"></div>
+        </div>
+        <button class="understood-btn" onclick="toggleCard(6)" type="button">Tandai Selesai</button>
+      </article>
+
+      <!-- Kartu 8 -->
+      <article class="material-card" data-card="7">
+        <div class="card-head">
+          <h3>8. Perintah Dasar CLI</h3>
+          <span class="card-tag">Bagian 8 dari 8</span>
+        </div>
+        <div class="visual-box">
+          <table class="cmd-table">
+            <thead>
+              <tr>
+                <th>Sistem</th>
+                <th>Perintah</th>
+                <th>Kegunaan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td rowspan="4"><b>Windows (CMD)</b></td>
+                <td><code>dir</code></td>
+                <td>Menampilkan isi folder aktif</td>
+              </tr>
+              <tr>
+                <td><code>cd</code></td>
+                <td>Berpindah antar folder</td>
+              </tr>
+              <tr>
+                <td><code>mkdir</code></td>
+                <td>Membuat folder baru</td>
+              </tr>
+              <tr>
+                <td><code>ipconfig</code></td>
+                <td>Melihat konfigurasi alamat IP jaringan</td>
+              </tr>
+              <tr>
+                <td rowspan="5"><b>Debian / Linux</b></td>
+                <td><code>pwd</code></td>
+                <td>Menampilkan lokasi direktori aktif</td>
+              </tr>
+              <tr>
+                <td><code>ls</code></td>
+                <td>Menampilkan daftar isi direktori</td>
+              </tr>
+              <tr>
+                <td><code>cd</code></td>
+                <td>Berpindah direktori</td>
+              </tr>
+              <tr>
+                <td><code>mkdir</code></td>
+                <td>Membuat direktori baru</td>
+              </tr>
+              <tr>
+                <td><code>sudo apt update</code></td>
+                <td>Memperbarui daftar repositori paket</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="micro-act">
+          <span class="scenario-tag">Troubleshooting Jaringan</span>
+          <p class="act-prompt">Isian singkat: Ketik perintah pada Command Prompt Windows untuk memeriksa alamat IP komputer:</p>
+          <div class="act-controls">
+            <input aria-label="Perintah cek IP Windows" class="act-input" id="ans-7" placeholder="Ketik perintah..."/>
+            <button class="act-pill-btn" onclick="checkCard8()" type="button">Periksa</button>
+            <button class="hint-btn" onclick="showCardHint(7)" type="button">Bantuan</button>
+          </div>
+          <div class="hint-box" id="hint-7" style="display:none">Lihat baris keempat pada bagian Windows (CMD) di tabel perintah di atas.</div>
+          <div class="act-fb" id="fb-7" style="display:none"></div>
+        </div>
+        <button class="understood-btn" onclick="toggleCard(7)" type="button">Tandai Selesai</button>
+      </article>
+    </div>
+
+    <div class="note"><b>Peringatan Keselamatan:</b> Praktik pemartisian dan instalasi sistem operasi berisiko menghapus data permanen. Selalu lakukan pencadangan dan gunakan mesin virtual saat berlatih di laboratorium.</div>
+
+    <div class="row">
+      <button class="secondary" onclick="goMenu()" type="button"><img src="icons/map-location-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/> Kembali ke Peta</button>
+      <button class="primary" id="btnCompleteMaterial" onclick="completeNode(1)" type="button">Lanjut ke Praktik Simulasi</button>
+    </div>
+  </div>
+</section>
+
+<!-- LEVEL 3: SIMULASI (3 SIMULASI AMAN DI BROWSER) -->
+<section class="screen page-section level-locked" id="simulation">
+  <img alt="Ilustrasi hutan petualangan" aria-hidden="true" class="screen-bg" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('bg-fallback')" src="img/bg-hutan.jpg"/>
+  <div class="panel">
+    <div class="level-topbar">
+      <span class="level-badge">Pos 3 • Simulasi Praktik (1 <img src="icons/star-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/>)</span>
+      <button class="secondary" onclick="goMenu()" type="button"><img src="icons/map-location-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/> Kembali ke Peta</button>
+    </div>
+    <h2><img src="icons/terminal-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/> Laboratorium Simulasi OS</h2>
+    <div class="hero">
+      <img alt="Boots, maskot monyet penjelajah" class="character" loading="lazy" src="img/boots.png"/>
+      <p class="subtitle" style="margin:0">Praktikkan ketiga skenario teknis berikut untuk meraih lencana keahlian sebelum menonton video.</p>
+    </div>
+
+    <div class="sim-tabs" role="tablist" aria-label="Pilih simulasi">
+      <button role="tab" aria-selected="true" aria-controls="simPanel1" class="sim-tab active" id="tabSim1" onclick="switchSim(1)" type="button">1. Installer &amp; Partisi</button>
+      <button role="tab" aria-selected="false" aria-controls="simPanel2" class="sim-tab" id="tabSim2" onclick="switchSim(2)" type="button">2. Terminal Dasar</button>
+      <button role="tab" aria-selected="false" aria-controls="simPanel3" class="sim-tab" id="tabSim3" onclick="switchSim(3)" type="button">3. Lapisan OS &amp; RAM</button>
+    </div>
+
+    <!-- SIMULASI 1: INSTALER & PARTISI DISK -->
+    <div class="sim-box" id="simPanel1">
+      <div class="sim-header-row">
+        <h3>Simulasi 1: Installer &amp; Partisi Disk</h3>
+        <button class="secondary" onclick="resetSim1()" type="button" style="min-height:38px;padding:6px 12px;font-size:0.86rem"><img src="icons/rotate-ccw-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/> Ulangi</button>
+      </div>
+      <p class="small"><b>Target:</b> Menentukan urutan booting yang benar dan memilih partisi sistem tanpa menghapus data pelanggan.</p>
+      <p><b>Tugas:</b> (1) Siapkan booting dari USB Installer, (2) Pasang OS pada <b>OS_SSD (120 GB)</b> dan jangan format <b>DATA_KLIEN (380 GB)</b>.</p>
+
+      <div id="sim1Step1">
+        <p class="act-prompt">Langkah 1/2: Komputer baru dinyalakan. Tindakan persiapan awal mana yang harus dipilih?</p>
+        <div class="act-controls">
+          <button class="act-pill-btn" onclick="sim1ChooseBoot(true)" type="button">Atur boot USB Installer &amp; pastikan data sudah di-backup</button>
+          <button class="act-pill-btn" onclick="sim1ChooseBoot(false)" type="button">Cabut USB Installer saat layar baru menyala</button>
+        </div>
+      </div>
+
+      <div id="sim1Step2" style="display:none;margin-top:12px">
+        <p class="act-prompt">Langkah 2/2: Pilih partisi tujuan instalasi sistem operasi:</p>
+        <div class="part-card safe-target">
+          <div><b>Partition 1: OS_SSD (120 GB)</b><br/><span class="small">Partisi sistem lama yang siap ditimpa instalasi OS baru.</span></div>
+          <button class="primary" onclick="sim1SelectPart('os')" type="button" style="min-height:40px;padding:6px 14px;font-size:0.88rem">Pasang OS di Sini</button>
+        </div>
+        <div class="part-card danger-data">
+          <div><b>Partition 2: DATA_KLIEN (380 GB)</b><br/><span class="small">Berisi dokumen akuntansi dan arsip penting pelanggan.</span></div>
+          <button class="secondary" onclick="sim1SelectPart('data')" type="button" style="min-height:40px;padding:6px 14px;font-size:0.88rem">Format &amp; Pasang di Sini</button>
+        </div>
+      </div>
+
+      <div class="act-fb" id="sim1Fb" aria-live="polite" style="display:none"></div>
+      <div id="sim1Badge" style="display:none;margin-top:10px;font-weight:700;color:#14532d">
+        <img src="icons/award-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/> Lencana Diraih: Teknisi Partisi Aman (+60 XP)
+      </div>
+    </div>
+
+    <!-- SIMULASI 2: TERMINAL TIRUAN AMAN -->
+    <div class="sim-box" id="simPanel2" style="display:none">
+      <div class="sim-header-row">
+        <h3>Simulasi 2: Terminal Perintah Dasar</h3>
+        <button class="secondary" onclick="resetSim2()" type="button" style="min-height:38px;padding:6px 12px;font-size:0.86rem"><img src="icons/rotate-ccw-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/> Ulangi</button>
+      </div>
+      <p class="small"><b>Target:</b> Mempraktikkan perintah navigasi direktori, pembuatan folder, dan pengecekan jaringan.</p>
+      <p id="sim2MissionText"><b>Tugas Aktif (1/3):</b> Ketik perintah <code>pwd</code> atau <code>ls</code> untuk memeriksa posisi direktori dan isi folder saat ini.</p>
+
+      <div class="term-shell">
+        <div class="term-log" id="termLog">Terminal Praktik TKJ (Lingkungan simulasi aman).
+Ketik 'help' untuk melihat daftar perintah yang tersedia.</div>
+        <div class="term-input-row">
+          <span class="term-prompt" id="termPrompt">siswa@smk:~/praktik$</span>
+          <input aria-label="Masukkan perintah terminal tiruan" class="term-input" id="termInput" autocapitalize="off" autocorrect="off" spellcheck="false" onfocus="setTimeout(() => this.scrollIntoView({block:'nearest', behavior:'smooth'}), 300)" onkeydown="if(event.key==='Enter') runTermCmd()" placeholder="Ketik perintah: pwd, ls, mkdir tugas_os, ipconfig"/>
+          <button class="primary" onclick="runTermCmd()" type="button" style="min-height:42px;padding:6px 14px;font-size:0.9rem">Jalankan</button>
+          <button class="hint-btn" onclick="showSim2Hint()" type="button">Bantuan</button>
+        </div>
+      </div>
+
+      <div class="hint-box" id="sim2Hint" style="display:none"></div>
+      <div class="act-fb" id="sim2Fb" aria-live="polite" style="display:none"></div>
+      <div id="sim2Badge" style="display:none;margin-top:10px;font-weight:700;color:#14532d">
+        <img src="icons/award-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/> Lencana Diraih: Penjelajah Terminal (+60 XP)
+      </div>
+    </div>
+
+    <!-- SIMULASI 3: KONSEP ALIRAN OS & PENGELOLAAN MEMORI -->
+    <div class="sim-box" id="simPanel3" style="display:none">
+      <div class="sim-header-row">
+        <h3>Simulasi 3: Lapisan OS &amp; Manajemen Memori</h3>
+        <button class="secondary" onclick="resetSim3()" type="button" style="min-height:38px;padding:6px 12px;font-size:0.86rem"><img src="icons/rotate-ccw-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/> Ulangi</button>
+      </div>
+      <p class="small"><b>Target:</b> Mengenali lapisan inti sistem operasi serta menjaga beban RAM agar tetap stabil.</p>
+      <p><b>Tugas:</b> Pilih lapisan <b>Kernel &amp; Driver Perangkat</b> pada daftar di bawah, lalu tutup aplikasi berat hingga pemakaian RAM turun ke zona aman (&le; 800 MB).</p>
+
+      <div class="layer-stack" style="margin:12px 0">
+        <button class="layer-interactive-btn" onclick="pickOsLayer('ui', this)" type="button">1. Antarmuka Pengguna (Shell / GUI) — Tempat pengguna berinteraksi</button>
+        <button class="layer-interactive-btn" onclick="pickOsLayer('mgr', this)" type="button">2. Pengelola Proses, Memori &amp; Berkas — Mengatur jadwal tugas &amp; alokasi RAM</button>
+        <button class="layer-interactive-btn" onclick="pickOsLayer('kernel', this)" type="button">3. Kernel &amp; Driver Perangkat — Inti pengatur sumber daya &amp; akses hardware</button>
+        <button class="layer-interactive-btn" onclick="pickOsLayer('hw', this)" type="button">4. Perangkat Keras (CPU, RAM, Disk, I/O) — Komponen fisik komputer</button>
+      </div>
+
+      <div class="note" style="margin:12px 0">
+        <b>Monitor RAM (Kapasitas: 1024 MB):</b> Terpakai <b id="ramUsedText">900 MB (88%)</b> — Status: <b id="ramStatusText">Beban Tinggi (&gt; 800 MB)</b>
+        <div class="ram-meter-wrap"><div class="ram-meter-fill" id="ramBar"></div></div>
+        <div class="act-controls">
+          <div id="ramApps" style="display:flex;flex-wrap:wrap;gap:8px">
+            <button class="act-pill-btn" data-app="Browser" data-mb="90" onclick="toggleRamApp(this)" type="button">Tutup Browser (90 MB)</button>
+            <button class="act-pill-btn" data-app="Editor Video" data-mb="70" onclick="toggleRamApp(this)" type="button">Tutup Editor Video (70 MB)</button>
+            <button class="act-pill-btn" data-app="Aplikasi Kasir" data-mb="50" onclick="toggleRamApp(this)" type="button">Tutup Aplikasi Kasir (50 MB)</button>
+          </div>
+          <p class="small" style="margin:4px 0 0">Tutup aplikasi yang berjalan sampai pemakaian RAM &le; 800 MB.</p>
+        </div>
+      </div>
+
+      <div class="act-fb" id="sim3Fb" aria-live="polite" style="display:none"></div>
+      <div id="sim3Badge" style="display:none;margin-top:10px;font-weight:700;color:#14532d">
+        <img src="icons/award-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/> Lencana Diraih: Arsitek Sistem &amp; Memori (+60 XP)
+      </div>
+    </div>
+
+    <div class="row">
+      <button class="secondary" onclick="goMenu()" type="button"><img src="icons/map-location-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/> Kembali ke Peta</button>
+      <button class="primary" id="btnCompleteSim" onclick="completeNode(2)" type="button">Lanjut ke Video Pembelajaran</button>
+    </div>
+  </div>
+</section>
+
+<!-- LEVEL 4: VIDEO -->
+<section class="screen page-section level-locked" id="video">
+  <img alt="Ilustrasi hutan petualangan" aria-hidden="true" class="screen-bg" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('bg-fallback')" src="img/bg-hutan.jpg"/>
+  <div class="panel">
+    <div class="level-topbar">
+      <span class="level-badge">Pos 4 • Video (1 <img src="icons/star-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/>)</span>
+      <button class="secondary" onclick="goMenu()" type="button"><img src="icons/map-location-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/> Kembali ke Peta</button>
+    </div>
+    <h2><img src="icons/video-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/> Video Pembelajaran</h2>
+    <div class="hero">
+      <img alt="Diego, sahabat penjelajah" class="character" loading="lazy" src="img/diego.png"/>
+      <p class="subtitle" style="margin:0">Simak video rangkuman pengenalan dan instalasi sistem operasi bersama Diego sebelum mengerjakan kuis akhir.</p>
+    </div>
+    <div class="video-wrap" id="videoPlayerWrap">
+      <video id="localVideoPlayer" controls preload="metadata" playsinline style="display:block;width:100%;max-height:460px;background:#000;border-radius:11px">
+        <source src="mengenal-sistem-operasi.mp4" type="video/mp4"/>
+        <source src="Mengenal_Sistem%20Operasi%20Komputer.mp4" type="video/mp4"/>
+        <source src="Mengenal_Sistem Operasi Komputer.mp4" type="video/mp4"/>
+        Browser Anda tidak mendukung pemutar video HTML5.
+      </video>
+    </div>
+    <div class="note" id="videoFallbackNotice" style="display:none;margin-top:12px">
+      <b>Tautan Alternatif Video:</b> Apabila berkas video lokal tidak tersedia di folder proyek, silakan tonton melalui tautan YouTube berikut:
+      <div style="margin-top:6px">
+        <a href="https://youtu.be/6TWi06-KwNI" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:var(--teal)">Buka Video Mengenal Sistem Operasi Komputer di YouTube</a>
+      </div>
+    </div>
+    <p class="small">Referensi video: <b>Mengenal Sistem Operasi Komputer</b> (<a href="https://youtu.be/6TWi06-KwNI" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:var(--teal)">youtu.be/6TWi06-KwNI</a>).</p>
+    <p class="small" id="videoWatchStatus" style="font-weight:600;color:var(--teal)">Putar video pembelajaran hingga selesai (atau minimal 15 detik) untuk membuka tombol lanjut ke kuis.</p>
+    <div class="row">
+      <button class="secondary" onclick="goMenu()" type="button"><img src="icons/map-location-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/> Kembali ke Peta</button>
+      <button class="primary" id="btnCompleteVideo" onclick="completeNode(3)" type="button" disabled>Tonton Video Terlebih Dahulu</button>
+    </div>
+  </div>
+</section>
+
+<!-- LEVEL 5: KUIS UTAMA (POST-TEST) -->
+<section class="screen page-section level-locked" id="quiz">
+  <img alt="Ilustrasi padang rumput" aria-hidden="true" class="screen-bg" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('bg-fallback')" src="img/bg-padang.jpg"/>
+  <div class="panel">
+    <div class="level-topbar">
+      <span class="level-badge">Pos 5 • Kuis Akhir (1–3 <img src="icons/star-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/>)</span>
+      <button class="secondary" onclick="goMenu()" type="button"><img src="icons/map-location-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/> Kembali ke Peta</button>
+    </div>
+    <h2><img src="icons/award-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/> Evaluasi Pemahaman</h2>
+
+    <p class="subtitle">Uji pemahamanmu melalui 20 soal evaluasi berikut. Pilih jawaban yang paling tepat pada setiap nomor untuk melihat skor akhir dan pembahasan lengkapnya.</p>
+    <div class="row" style="justify-content:space-between;margin-top:8px">
+      <b id="qCount">Soal 1 dari 20</b>
+      <span class="score" id="liveScore">0 poin</span>
+    </div>
+    <div class="progress"><div class="bar" id="progress"></div></div>
+    <div class="question" id="question">Memuat soal...</div>
+    <div class="answers" id="answers"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <div class="row">
+      <button class="primary" id="nextQuestion" onclick="nextQ()" style="display:none" type="button">Soal Berikutnya</button>
+    </div>
+  </div>
+</section>
+
+<!-- HASIL KUIS -->
+<section class="screen page-section" id="result">
+  <img alt="Ilustrasi padang rumput" aria-hidden="true" class="screen-bg" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('bg-fallback')" src="img/bg-padang.jpg"/>
+  <div class="panel">
+    <div class="level-topbar">
+      <span class="level-badge">Laporan Hasil Belajar</span>
+      <button class="secondary" onclick="goMenu()" type="button"><img src="icons/map-location-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/> Kembali ke Peta</button>
+    </div>
+    <h2><img src="icons/award-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/> Petualangan Selesai!</h2>
+    <p class="subtitle" id="resultName"></p>
+    <div style="text-align:center">
+      <div style="margin:6px 0"><img src="icons/award-svgrepo-com.svg" alt="Medali Penyelesaian" class="ui-icon-xl"/></div>
+      <div class="score" id="finalScore" style="font-size:2.5rem">0 / 100</div>
+      <p id="prePostCompare" style="font-weight:700;color:var(--teal);margin:4px 0"></p>
+      <p id="resultStars" style="font-size:1.25rem;margin:6px 0;font-weight:700"></p>
+      <p id="resultMessage" style="font-weight:700"></p>
+      <p id="correctCount"></p>
+      <div class="code-proof" id="completionCode" aria-live="polite"></div>
+    </div>
+
+    <div class="note" id="weakTopicsBox">
+      <b>Rekomendasi Materi Ulang:</b>
+      <div id="weakTopicsLinks" style="margin-top:6px"></div>
+    </div>
+
+    <h3>Pembahasan Jawaban</h3>
+    <div class="content" id="review"></div>
+    <div class="row">
+      <button class="secondary" onclick="goMenu()" type="button"><img src="icons/map-location-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/> Lihat Peta</button>
+      <button class="hint-btn" id="btnRetryWrong" onclick="retryWrongQuestions()" style="display:none;min-height:46px;padding:10px 16px;font-size:0.95rem" type="button"><img src="icons/rotate-ccw-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/> Latih Soal yang Salah</button>
+      <button class="primary" onclick="restartAll()" type="button"><img src="icons/rotate-ccw-svgrepo-com.svg" alt="" aria-hidden="true" class="ui-icon"/> Ulangi dari Awal</button>
+    </div>
+  </div>
+</section>
+
+<script>
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbwWECne1ZP51a4bzEstIkd1S8_r6LIC_SfbDeTMlF3wkT1AQkFBu6nRDAA7QsH3YuLZOQ/exec";
+const VIDEO_ID = "6TWi06-KwNI";
+
+/* Helper pembuat tag <img> SVG dari folder icons/ */
+const ICONS = {
+  map: "icons/map-location-svgrepo-com.svg",
+  file: "icons/file-text-svgrepo-com.svg",
+  book: "icons/open-book-book-svgrepo-com.svg",
+  terminal: "icons/terminal-svgrepo-com.svg",
+  video: "icons/video-svgrepo-com.svg",
+  help: "icons/help-circle-svgrepo-com.svg",
+  lock: "icons/lock-svgrepo-com.svg",
+  check: "icons/check-circle-svgrepo-com.svg",
+  cancel: "icons/circle-cancel-svgrepo-com.svg",
+  star: "icons/star-svgrepo-com.svg",
+  award: "icons/award-svgrepo-com.svg",
+  volume: "icons/volume-full-svgrepo-com.svg",
+  music: "icons/music-svgrepo-com.svg",
+  reset: "icons/rotate-ccw-svgrepo-com.svg"
+};
+
+function svgIcon(key, extraClass = "") {
+  const src = ICONS[key] || ICONS.star;
+  return `<img src="${src}" alt="" aria-hidden="true" class="ui-icon ${extraClass}"/>`;
+}
+
+function pauseLocalVideo() {
+  const vid = document.getElementById("localVideoPlayer");
+  if (!vid) return;
+  try {
+    if (!vid.paused) vid.pause();
+  } catch (e) {}
+}
+
+function unlockVideoNextButton() {
+  const btn = document.getElementById("btnCompleteVideo");
+  const status = document.getElementById("videoWatchStatus");
+  if (btn && btn.disabled) {
+    btn.disabled = false;
+    btn.textContent = "Lanjut ke Tantangan Kuis";
+  }
+  if (status) {
+    status.textContent = "Video telah disimak. Kamu siap melanjutkan ke tantangan kuis!";
+  }
+}
+
+function ensureVideoFrameLoaded() {
+  const vid = document.getElementById("localVideoPlayer");
+  const notice = document.getElementById("videoFallbackNotice");
+  if (!vid) return;
+  if (completed[3]) {
+    unlockVideoNextButton();
+  }
+  if (!vid.dataset.boundError) {
+    vid.dataset.boundError = "1";
+    const showFallbackAndUnlock = () => {
+      if (notice) notice.style.display = "block";
+      unlockVideoNextButton();
+    };
+    vid.addEventListener("error", showFallbackAndUnlock, true);
+    const sources = vid.querySelectorAll("source");
+    sources.forEach(s => {
+      s.addEventListener("error", showFallbackAndUnlock);
+    });
+    vid.addEventListener("timeupdate", () => {
+      if (vid.currentTime >= 15 || (vid.duration && vid.currentTime >= vid.duration * 0.8)) {
+        unlockVideoNextButton();
+      }
+    });
+    vid.addEventListener("ended", unlockVideoNextButton);
+  }
+  if (vid.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+    vid.load();
+  }
+}
+
+const SESSION_KEY = "jelajahOS_session_v4";
+let student = "";
+let studentClass = "";
+let unlocked = 0;
+let completed = [false, false, false, false, false];
+let understood = Array(8).fill(false);
+let cardSolved = Array(8).fill(false);
+let xp = 0;
+let streak = 0;
+let badges = [];
+let quizAnswered = 0;
+let quizStars = 0;
+
+let questions = [];
+let current = 0;
+let score = 0;
+let answersLog = [];
+let quizStarted = false;
+let pretestScore = null;
+
+// State Simulasi
+let sim1BootDone = false;
+let sim1PartDone = false;
+let sim2Step = 1;
+let sim2Done = false;
+let sim2Cwd = "~/praktik";
+let sim2CreatedDirs = [];
+let sim2Fs = {"~": ["praktik"], "~/praktik": ["catatan_os.txt", "bahan_instalasi"], "~/praktik/bahan_instalasi": []};
+let sim3LayerDone = false;
+let sim3RamDone = false;
+let ramMb = 900;
+let closedRamApps = [];
+
+let sfxOn = true;
+let musicOn = false;
+let audioCtx = null;
+let musicTimer = null;
+
+const nodes = [
+  { name: "Petunjuk", iconKey: "file", screen: "guide", maxStar: 1 },
+  { name: "Materi", iconKey: "book", screen: "material", maxStar: 1 },
+  { name: "Simulasi", iconKey: "terminal", screen: "simulation", maxStar: 1 },
+  { name: "Video", iconKey: "video", screen: "video", maxStar: 1 },
+  { name: "Kuis", iconKey: "award", screen: "quiz", maxStar: 3 }
+];
+
+const badgeCatalog = [
+  { id: "aktivitas", label: "Penuntas Studi Kasus" },
+  { id: "partisi", label: "Teknisi Partisi Aman" },
+  { id: "terminal", label: "Penjelajah Terminal" },
+  { id: "arsitek", label: "Arsitek OS & Memori" },
+  { id: "juara", label: "Lulusan Terbaik OS" }
+];
+
+// Bank Soal Pre-Test Terpisah (5 soal diagnostik awal, masing-masing 5 pilihan A-E)
+const rawPretestBank = [
+  {
+    q: "Sikap kerja utama yang wajib diterapkan teknisi saat melakukan instalasi sistem operasi adalah ...",
+    opts: [
+      "Mengutamakan ketelitian, keselamatan data, dan prosedur standar",
+      "Langsung memformat seluruh partisi tanpa membaca informasi drive",
+      "Mengabaikan dokumentasi dan cadangan berkas pengguna",
+      "Mencabut media instalasi saat proses penyalinan sedang berjalan",
+      "Mematikan daya listrik secara paksa ketika layar memuat sistem"
+    ],
+    ans: 0
+  },
+  {
+    q: "Peran paling mendasar dari sistem operasi pada sebuah komputer adalah ...",
+    opts: [
+      "Mendesain tata letak brosur cetak secara otomatis",
+      "Mengelola perangkat keras, memori, proses, dan layanan aplikasi",
+      "Mengganti komponen fisik motherboard secara mandiri",
+      "Menyimpan energi listrik cadangan seperti baterai UPS",
+      "Menghubungkan kabel jaringan tanpa perangkat keras"
+    ],
+    ans: 1
+  },
+  {
+    q: "Langkah pencegahan utama sebelum mempartisi disk pada instalasi sistem operasi adalah ...",
+    opts: [
+      "Menghapus seluruh folder kerja agar ruang kosong bertambah",
+      "Mengubah resolusi layar menjadi paling rendah",
+      "Mencadangkan (backup) data penting ke media aman",
+      "Mencabut kabel mouse sebelum proses booting dimulai",
+      "Menonaktifkan seluruh kipas pendingin prosesor"
+    ],
+    ans: 2
+  },
+  {
+    q: "Perintah pada terminal/command prompt untuk mengecek informasi alamat IP jaringan adalah ...",
+    opts: [
+      "mkdir",
+      "pwd",
+      "ls",
+      "ipconfig",
+      "cd .."
+    ],
+    ans: 3
+  },
+  {
+    q: "Komponen perangkat lunak yang bertugas memuat sistem operasi saat komputer pertama kali dinyalakan disebut ...",
+    opts: [
+      "Bootloader",
+      "Spreadsheet",
+      "Pemutar audio",
+      "Aplikasi pengolah kata",
+      "Browser web"
+    ],
+    ans: 0
+  }
+];
+
+// Bank Soal Kuis Utama / Post-Test (20 soal, masing-masing 5 pilihan A-E)
+const bank = [
+  [
+    "Apa yang dimaksud dengan sistem operasi?",
+    [
+      "Perangkat lunak yang mengelola perangkat keras, sumber daya, dan aplikasi",
+      "Perangkat keras fisik untuk mencetak dokumen ke kertas",
+      "Bahasa pemrograman khusus pembuatan halaman web",
+      "Alat penyimpan daya listrik cadangan komputer",
+      "Perangkat input berbentuk papan ketik mekanik"
+    ],
+    0,
+    "Sistem operasi adalah perangkat lunak sistem yang mengelola perangkat keras dan menjadi perantara bagi aplikasi serta pengguna."
+  ],
+  [
+    "Manakah yang termasuk contoh sistem operasi?",
+    [
+      "Microsoft Word",
+      "Windows 10",
+      "Google Chrome",
+      "Adobe Photoshop",
+      "VLC Media Player"
+    ],
+    1,
+    "Windows 10 adalah sistem operasi, sedangkan Word, Chrome, Photoshop, dan VLC adalah aplikasi."
+  ],
+  [
+    "Apa fungsi utama kernel di dalam struktur sistem operasi?",
+    [
+      "Menghias tampilan wallpaper dan tema warna layar",
+      "Mengelola komunikasi inti antara perangkat keras dan sistem operasi",
+      "Menyusun format dokumen perkantoran",
+      "Memutar berkas audio secara berulang",
+      "Mengatur tata letak ikon pada browser"
+    ],
+    1,
+    "Kernel merupakan inti sistem operasi yang mengatur sumber daya seperti CPU, memori, dan perangkat keras."
+  ],
+  [
+    "Distribusi sistem operasi Linux yang dibahas pada materi instalasi server/praktik adalah ...",
+    [
+      "Debian",
+      "iOS",
+      "Windows 7",
+      "macOS",
+      "Windows XP"
+    ],
+    0,
+    "Debian merupakan salah satu distribusi sistem operasi berbasis Linux."
+  ],
+  [
+    "Media penyimpanan utama yang umum digunakan untuk menginstal sistem operasi adalah ...",
+    [
+      "Monitor LED",
+      "Keyboard USB",
+      "SSD atau HDD",
+      "Speaker aktif",
+      "Webcam eksternal"
+    ],
+    2,
+    "Sistem operasi dipasang pada media penyimpanan persisten seperti SSD atau HDD."
+  ],
+  [
+    "Sebelum mengubah partisi atau menginstal ulang OS, tindakan penting untuk melindungi data adalah ...",
+    [
+      "Menghapus seluruh folder pengguna secara permanen",
+      "Mencadangkan (backup) data penting terlebih dahulu",
+      "Mematikan monitor selama proses berlangsung",
+      "Mengganti latar belakang desktop",
+      "Melepas kabel daya secara tiba-tiba"
+    ],
+    1,
+    "Pencadangan data penting diperlukan karena proses partisi atau instalasi dapat menghapus data."
+  ],
+  [
+    "Fungsi utama BIOS/UEFI pada tahap awal menyalakan komputer adalah ...",
+    [
+      "Mengatur proses awal (POST/boot) dan urutan perangkat boot",
+      "Mengedit foto beresolusi tinggi",
+      "Mengetik laporan praktikum siswa",
+      "Mengirim surel ke server sekolah",
+      "Mengompres berkas arsip dokumen"
+    ],
+    0,
+    "BIOS/UEFI menginisialisasi perangkat keras awal dan menentukan media boot yang digunakan."
+  ],
+  [
+    "Media yang umum disiapkan untuk melakukan instalasi sistem operasi pada PC/laptop adalah ...",
+    [
+      "Flashdisk bootable",
+      "Kertas HVS A4",
+      "Kabel audio jack 3.5 mm",
+      "Mouse pad kain",
+      "Kabel power printer"
+    ],
+    0,
+    "Flashdisk bootable memuat berkas instalasi dan dapat dibaca saat proses booting."
+  ],
+  [
+    "Apa yang dimaksud dengan proses booting pada komputer?",
+    [
+      "Menghapus seluruh berkas sistem secara otomatis",
+      "Proses awal saat komputer memuat sistem operasi ke memori",
+      "Mencetak halaman dokumen ke printer jaringan",
+      "Mengganti kipas prosesor dengan pendingin cair",
+      "Menutup semua jendela aplikasi terbuka"
+    ],
+    1,
+    "Booting adalah proses awal menyalakan komputer hingga sistem operasi dimuat dan siap digunakan."
+  ],
+  [
+    "Pada tahap awal instalasi Windows, pengaturan bahasa dilakukan untuk ...",
+    [
+      "Menentukan bahasa antarmuka, format waktu/region, dan tata letak keyboard",
+      "Menghapus seluruh driver perangkat keras",
+      "Menambah kapasitas keping RAM fisik",
+      "Memperbaiki panel layar yang retak",
+      "Menghapus partisi cadangan data"
+    ],
+    0,
+    "Pengaturan bahasa menentukan bahasa antarmuka serta format regional dan input keyboard."
+  ],
+  [
+    "Apakah yang dimaksud dengan partisi pada media penyimpanan (HDD/SSD)?",
+    [
+      "Pembagian ruang penyimpanan fisik menjadi beberapa bagian logis",
+      "Jenis kabel UTP untuk koneksi LAN",
+      "Aplikasi presentasi berbasis slide",
+      "Pengaturan volume suara pada speaker",
+      "Perangkat pendingin tambahan pada casing"
+    ],
+    0,
+    "Partisi membagi ruang penyimpanan menjadi bagian-bagian logis terpisah, misalnya partisi sistem dan data."
+  ],
+  [
+    "Apa fungsi driver dalam sistem operasi?",
+    [
+      "Menghubungkan dan menerjemahkan perintah OS agar dapat mengendalikan perangkat keras",
+      "Membuat akun media sosial secara otomatis",
+      "Menghapus sistem operasi yang sedang berjalan",
+      "Mengubah ukuran fisik hard disk",
+      "Menjalankan permainan daring tanpa jaringan"
+    ],
+    0,
+    "Driver memungkinkan sistem operasi berkomunikasi dan mengoperasikan perangkat keras tertentu."
+  ],
+  [
+    "Perintah pada sistem operasi Debian/Linux untuk melihat daftar isi direktori adalah ...",
+    [
+      "dirip",
+      "ls",
+      "format",
+      "paint",
+      "msconfig"
+    ],
+    1,
+    "Perintah ls digunakan pada Linux/Debian untuk menampilkan isi direktori."
+  ],
+  [
+    "Perintah dasar untuk membuat direktori atau folder baru pada terminal/command prompt adalah ...",
+    [
+      "mkdir",
+      "shutdown -h",
+      "ping",
+      "taskkill",
+      "notepad"
+    ],
+    0,
+    "Perintah mkdir (make directory) digunakan untuk membuat folder/direktori baru."
+  ],
+  [
+    "Antarmuka pengguna yang menggunakan ikon, jendela, dan menu visual disebut ...",
+    [
+      "GUI (Graphical User Interface)",
+      "CPU (Central Processing Unit)",
+      "CMOS Battery",
+      "Heatsink",
+      "Power Supply"
+    ],
+    0,
+    "GUI memudahkan interaksi pengguna melalui elemen grafis seperti ikon, tombol, dan jendela."
+  ],
+  [
+    "Setelah proses instalasi sistem operasi selesai, langkah konfigurasi penting yang perlu dilakukan adalah ...",
+    [
+      "Memasang driver perangkat keras, pembaruan sistem, dan aplikasi pendukung",
+      "Melepas modul RAM saat komputer menyala",
+      "Menghapus seluruh akun pengguna",
+      "Memutus seluruh akses jaringan selamanya",
+      "Mengosongkan partisi data tanpa pemeriksaan"
+    ],
+    0,
+    "Pemasangan driver, pembaruan sistem, serta pengaturan jaringan/aplikasi memastikan sistem berjalan optimal."
+  ],
+  [
+    "Fungsi utama GRUB pada instalasi sistem operasi Debian adalah sebagai ...",
+    [
+      "Bootloader untuk memilih dan memuat sistem operasi saat booting",
+      "Aplikasi pengolah angka dan tabel",
+      "Perangkat keras penyimpanan eksternal",
+      "Program penyunting gambar vektor",
+      "Kabel penghubung monitor"
+    ],
+    0,
+    "GRUB adalah bootloader yang membantu memuat kernel dan sistem operasi saat komputer dinyalakan."
+  ],
+  [
+    "Mengapa pembaruan (update) sistem operasi secara berkala sangat dianjurkan?",
+    [
+      "Untuk menambal celah keamanan, memperbaiki bug, dan meningkatkan stabilitas",
+      "Agar warna casing komputer berubah otomatis",
+      "Untuk mengurangi kapasitas penyimpanan disk",
+      "Agar tombol keyboard tidak berfungsi",
+      "Untuk menghapus seluruh pengaturan jaringan"
+    ],
+    0,
+    "Pembaruan sistem membawa perbaikan keamanan, perbaikan bug, serta peningkatan keandalan sistem."
+  ],
+  [
+    "Sikap dan tindakan yang tepat saat memilih partisi tujuan instalasi OS adalah ...",
+    [
+      "Memeriksa label dan ukuran partisi dengan teliti serta memastikan data aman",
+      "Memilih partisi secara acak tanpa melihat isinya",
+      "Memformat seluruh partisi termasuk partisi arsip data penting",
+      "Mencabut USB installer saat proses penyalinan berkas berlangsung",
+      "Mengabaikan peringatan format partisi"
+    ],
+    0,
+    "Ketelitian saat memilih partisi mencegah terhapusnya partisi data penting atau sistem lain."
+  ],
+  [
+    "Perintah pada sistem operasi Linux/Debian untuk menampilkan lokasi direktori aktif saat ini adalah ...",
+    [
+      "pwd",
+      "ipconfig",
+      "regedit",
+      "diskpart",
+      "sfc"
+    ],
+    0,
+    "Perintah pwd (print working directory) menampilkan path/lokasi direktori aktif saat ini."
+  ]
+];
+
+let pretestQuestions = [];
+let pretestAnswers = Array(5).fill(null);
+let pretestSubmitted = false;
+let xpAwards = [];
+let quizFinished = false;
+let scoreSent = false;
+let pendingScorePayload = null;
+let quizStartedAt = null;
+let completionCode = "";
+
+function showToast(message) {
+  let t = document.getElementById("appToast");
+  if (!t) {
+    t = document.createElement("div");
+    t.id = "appToast";
+    t.className = "inline-toast";
+    t.setAttribute("role", "status");
+    t.setAttribute("aria-live", "polite");
+    document.body.appendChild(t);
+  }
+  t.textContent = message;
+  t.hidden = false;
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => t.hidden = true, 3500);
+}
+
+function playTone(freq, duration = 0.12, type = "triangle") {
+  if (!sfxOn) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = type;
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0.001, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.05, audioCtx.currentTime + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+    o.connect(g);
+    g.connect(audioCtx.destination);
+    o.start();
+    o.stop(audioCtx.currentTime + duration + 0.02);
+  } catch (e) {}
+}
+
+function toggleSfx() {
+  sfxOn = !sfxOn;
+  document.getElementById("sfxBtn").innerHTML = `${svgIcon("volume")} Efek Suara: ${sfxOn ? "ON" : "OFF"}`;
+  if (sfxOn) playTone(523.25, 0.1);
+}
+
+function addXp(amount, isCorrectStep = true, missionId = null) {
+  if (missionId && xpAwards.includes(missionId)) return;
+  if (missionId) xpAwards.push(missionId);
+  if (amount === 0) {
+    if (!isCorrectStep) streak = 0;
+    saveProgress();
+    updateGameStatsUI();
+    return;
+  }
+  if (amount < 0) {
+    xp = Math.max(0, xp + amount);
+    saveProgress();
+    updateGameStatsUI();
+    return;
+  }
+  xp = Math.max(0, xp + amount);
+  if (isCorrectStep) {
+    streak += 1;
+    playTone(587.33, 0.11, "triangle");
+  } else {
+    streak = 0;
+    playTone(220, 0.15, "sawtooth");
+  }
+  saveProgress();
+  updateGameStatsUI();
+}
+
+function awardBadge(id) {
+  if (!badges.includes(id)) {
+    badges.push(id);
+    playTone(783.99, 0.18, "sine");
+  }
+  saveProgress();
+  renderBadges();
+}
+
+function renderBadges() {
+  const wrap = document.getElementById("badgeList");
+  if (!wrap) return;
+  wrap.innerHTML = "";
+  badgeCatalog.forEach(b => {
+    const has = badges.includes(b.id);
+    const span = document.createElement("span");
+    span.className = "badge-chip" + (has ? " earned" : "");
+    span.innerHTML = `${svgIcon(has ? "award" : "lock")} ${b.label}`;
+    wrap.appendChild(span);
+  });
+}
+
+function saveProgress() {
+  try {
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify({
+      student, studentClass, unlocked, completed, understood, cardSolved,
+      xp, streak, badges, quizAnswered, quizStars, pretestScore,
+      quizFinished: quizFinished || document.body.classList.contains("quiz-finished"),
+      questions, current, score, answersLog, quizStarted, scoreSent,
+      pendingScorePayload, quizStartedAt, completionCode,
+      pretestQuestions, pretestAnswers, pretestSubmitted, xpAwards,
+      simState: {
+        sim1BootDone, sim1PartDone, sim2Step, sim2Done, sim2Cwd, sim2CreatedDirs, sim2Fs, closedRamApps,
+        sim3LayerDone, sim3RamDone, ramMb
+      }
+    }));
+  } catch (e) {}
+}
+
+function restoreProgress() {
+  try {
+    const raw = sessionStorage.getItem(SESSION_KEY);
+    if (!raw) return false;
+    const d = JSON.parse(raw);
+    if (!d || !d.student || !d.studentClass) return false;
+    student = d.student;
+    studentClass = d.studentClass;
+    unlocked = typeof d.unlocked === "number" ? d.unlocked : 0;
+    completed = Array.isArray(d.completed) && d.completed.length === 5 ? d.completed : [false, false, false, false, false];
+    understood = Array.isArray(d.understood) && d.understood.length === 8 ? d.understood : Array(8).fill(false);
+    cardSolved = Array.isArray(d.cardSolved) && d.cardSolved.length === 8 ? d.cardSolved : Array(8).fill(false);
+    xp = typeof d.xp === "number" ? d.xp : 0;
+    streak = typeof d.streak === "number" ? d.streak : 0;
+    badges = Array.isArray(d.badges) ? d.badges : [];
+    quizAnswered = typeof d.quizAnswered === "number" ? d.quizAnswered : 0;
+    quizStars = typeof d.quizStars === "number" ? d.quizStars : 0;
+    pretestScore = typeof d.pretestScore === "number" ? d.pretestScore : null;
+    questions = Array.isArray(d.questions) ? d.questions : [];
+    current = Number.isInteger(d.current) ? d.current : 0;
+    score = Number(d.score) || 0;
+    answersLog = Array.isArray(d.answersLog) ? d.answersLog : [];
+    quizStarted = !!d.quizStarted;
+    quizFinished = !!d.quizFinished;
+    scoreSent = !!d.scoreSent;
+    pendingScorePayload = d.pendingScorePayload || null;
+    quizStartedAt = d.quizStartedAt || null;
+    completionCode = d.completionCode || "";
+    pretestQuestions = Array.isArray(d.pretestQuestions) && d.pretestQuestions.length === 5 ? d.pretestQuestions : buildShuffledPretest();
+    pretestAnswers = Array.isArray(d.pretestAnswers) && d.pretestAnswers.length === 5 ? d.pretestAnswers : Array(5).fill(null);
+    pretestSubmitted = !!d.pretestSubmitted;
+    xpAwards = Array.isArray(d.xpAwards) ? d.xpAwards : [];
+    if (d.simState && typeof d.simState === "object") {
+      sim1BootDone = !!d.simState.sim1BootDone;
+      sim1PartDone = !!d.simState.sim1PartDone;
+      sim2Step = typeof d.simState.sim2Step === "number" ? d.simState.sim2Step : 1;
+      sim2Done = !!d.simState.sim2Done;
+      sim2Cwd = typeof d.simState.sim2Cwd === "string" ? d.simState.sim2Cwd : "~/praktik";
+      sim2CreatedDirs = Array.isArray(d.simState.sim2CreatedDirs) ? d.simState.sim2CreatedDirs : [];
+      sim2Fs = d.simState.sim2Fs || {"~": ["praktik"], "~/praktik": ["catatan_os.txt", "bahan_instalasi"], "~/praktik/bahan_instalasi": []};
+      closedRamApps = Array.isArray(d.simState.closedRamApps) ? d.simState.closedRamApps : [];
+      sim3LayerDone = !!d.simState.sim3LayerDone;
+      sim3RamDone = !!d.simState.sim3RamDone;
+      ramMb = typeof d.simState.ramMb === "number" ? d.simState.ramMb : 900;
+    }
+    if (d.quizFinished) {
+      document.body.classList.add("quiz-finished");
+    }
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+function enterAdventure(scrollToMap) {
+  document.body.classList.add("logged-in");
+  document.getElementById("hello").textContent = student;
+  document.getElementById("studentBadge").textContent = student + " • " + studentClass;
+  syncMaterialCardsUI();
+  syncSimulationsUI();
+  renderPretest();
+  renderMap();
+  renderBadges();
+  updateLocks();
+  updateGameStatsUI();
+  if (quizFinished) {
+    document.body.classList.add("quiz-finished");
+    restoreResultView();
+  } else if (quizStarted && questions.length) {
+    renderQuestion();
+    if (answersLog[current]) restoreAnsweredView(answersLog[current]);
+  } else if (unlocked >= 4 && !quizStarted) {
+    initQuizSession();
+  }
+  if (scrollToMap) {
+    scrollToSection("map");
+  }
+}
+
+function loginGame() {
+  const n = document.getElementById("username").value.trim();
+  const c = document.getElementById("classroom").value.trim();
+  const errEl = document.getElementById("loginError");
+  if (!n || !c) {
+    if (errEl) {
+      errEl.style.display = "block";
+      errEl.textContent = "Nama lengkap dan kelas wajib diisi terlebih dahulu.";
+    }
+    showToast("Nama lengkap dan kelas wajib diisi.");
+    return;
+  }
+  if (errEl) errEl.style.display = "none";
+  const saved = restoreProgress();
+  if (!saved || student !== n || studentClass !== c) {
+    student = n;
+    studentClass = c;
+    unlocked = 0;
+    completed = [false, false, false, false, false];
+    understood = Array(8).fill(false);
+    cardSolved = Array(8).fill(false);
+    xp = 0;
+    streak = 0;
+    badges = [];
+    quizAnswered = 0;
+    quizStars = 0;
+    quizStarted = false;
+    pretestScore = null;
+    pretestQuestions = buildShuffledPretest();
+    pretestAnswers = Array(5).fill(null);
+    pretestSubmitted = false;
+    questions = shuffle(bank).slice(0, 20).map(shuffleBankItem);
+    current = 0;
+    score = 0;
+    answersLog = [];
+    document.body.classList.remove("quiz-finished");
+  }
+  saveProgress();
+  if (!musicOn) startMusic();
+  enterAdventure(true);
+}
+
+function toggleLevelMenu(force) {
+  const header = document.getElementById("appHeader");
+  const btn = document.getElementById("menuToggle");
+  if (!header || !btn) return;
+  const open = typeof force === "boolean" ? force : !header.classList.contains("menu-open");
+  header.classList.toggle("menu-open", open);
+  btn.setAttribute("aria-expanded", String(open));
+  requestAnimationFrame(() => {
+    if (document.body.classList.contains("logged-in")) {
+      document.body.style.setProperty("--app-header-height", header.offsetHeight + "px");
+    }
+  });
+}
+
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (id !== "login" && !document.body.classList.contains("logged-in")) return;
+  if (id !== "video") pauseLocalVideo();
+  document.querySelectorAll(".screen").forEach(screen => screen.classList.toggle("active", screen.id === id));
+  if (id === "video") ensureVideoFrameLoaded();
+  const header = document.getElementById("appHeader");
+  if (header && document.body.classList.contains("logged-in")) {
+    document.body.style.setProperty("--app-header-height", header.offsetHeight + "px");
+    document.querySelectorAll("#levelNav a").forEach(link => {
+      const active = link.dataset.nav === id;
+      link.classList.toggle("active-nav", active);
+      if (active) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+    toggleLevelMenu(false);
+  }
+  el.scrollTop = 0;
+  window.scrollTo({ top: 0, behavior: "auto" });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("#levelNav a[data-nav]").forEach(link => {
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      scrollToSection(link.dataset.nav);
+    });
+  });
+});
+
+function goMenu() {
+  renderMap();
+  renderBadges();
+  scrollToSection("map");
+}
+
+function getActiveNodeIndex() {
+  for (let i = 0; i < 5; i++) {
+    if (i <= unlocked && !completed[i]) return i;
+  }
+  return 4;
+}
+
+function renderMap() {
+  const el = document.getElementById("mapgrid");
+  el.innerHTML = "";
+
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("class", "trail-svg");
+  svg.setAttribute("viewBox", "0 0 800 500");
+  svg.setAttribute("preserveAspectRatio", "none");
+  svg.innerHTML = `<path d="M 195 85 Q 400 25, 605 105 Q 400 190, 195 265 Q 400 210, 605 295 Q 400 375, 205 445" fill="none" stroke="#8a5a2b" stroke-width="6" stroke-dasharray="14 12" stroke-linecap="round" opacity="0.68"/>`;
+  el.appendChild(svg);
+
+  const activeIdx = getActiveNodeIndex();
+
+  nodes.forEach((n, i) => {
+    const locked = i > unlocked;
+    const done = completed[i];
+    const isCurrent = i === activeIdx && !locked;
+
+    const d = document.createElement("div");
+    d.className = "mapnode " + (locked ? "locked " : "") + (done ? "done " : "") + (isCurrent ? "active-node" : "");
+
+    let starDisplay = "";
+    if (i < 4) {
+      starDisplay = `${svgIcon("star")} (${done ? "1/1" : "0/1"})`;
+    } else {
+      const earnedIcons = done ? svgIcon("star").repeat(quizStars) : svgIcon("star");
+      starDisplay = `${earnedIcons} (${done ? quizStars : 0}/3)`;
+    }
+
+    const statusHTML = done
+      ? `${svgIcon("check")} Selesai`
+      : locked
+      ? `${svgIcon("lock")} Terkunci`
+      : `${svgIcon("map")} Sedang Aktif`;
+
+    const nodeIcoHTML = locked
+      ? svgIcon("lock", "ui-icon-lg")
+      : done
+      ? svgIcon("check", "ui-icon-lg")
+      : svgIcon(n.iconKey, "ui-icon-lg");
+
+    d.innerHTML = `
+      <span class="node-step">Pos ${i + 1}</span>
+      <div class="ico">${nodeIcoHTML}</div>
+      <b>${i + 1}. ${n.name}</b>
+      <span class="status-pill">${statusHTML}</span>
+      <span class="node-stars">${starDisplay}</span>
+      ${isCurrent ? `<div class="dora-marker-wrap"><img class="dora-marker" src="img/dora.png" alt="Dora menandai pos aktif"/><span>Dora di sini!</span></div>` : ""}
+      <button ${locked ? "disabled" : ""} type="button">${locked ? "Terkunci" : done ? "Buka Kembali" : "Mulai Belajar"}</button>
+    `;
+    d.querySelector("button").onclick = () => openNode(i);
+    el.appendChild(d);
+  });
+}
+
+function openNode(i) {
+  if (i > unlocked) {
+    showToast("Pos ini masih terkunci. Selesaikan pos sebelumnya terlebih dahulu.");
+    return;
+  }
+  const ids = ["guide", "material", "simulation", "video", "quiz"];
+  if (i === 4 && !quizStarted) {
+    initQuizSession();
+  }
+  scrollToSection(ids[i]);
+}
+
+/* Aktivitas Kartu Materi & Petunjuk */
+function showCardHint(cardIdx) {
+  const hb = document.getElementById("hint-" + cardIdx);
+  if (!hb) return;
+  const level = Number(hb.dataset.level || 0) + 1;
+  hb.dataset.level = String(level);
+  const tips = [
+    "Petunjuk 1: Perhatikan kata kunci pada diagram di atas soal.",
+    "Petunjuk 2: Cocokkan istilah teknis dengan fungsinya.",
+    "Petunjuk 3: Baca kembali ringkasan materi pada kartu ini (-2 XP)."
+  ];
+  hb.style.display = "block";
+  hb.textContent = tips[Math.min(level - 1, 2)];
+  if (level === 3) addXp(-2, true, "hint-penalty-" + cardIdx);
+}
+
+function showCardFeedback(cardIdx, ok, msg) {
+  const fb = document.getElementById("fb-" + cardIdx);
+  if (!fb) return;
+  fb.style.display = "block";
+  fb.className = "act-fb " + (ok ? "ok" : "err");
+  fb.innerHTML = `${svgIcon(ok ? "check" : "cancel")} ${msg}`;
+  if (ok && !cardSolved[cardIdx]) {
+    cardSolved[cardIdx] = true;
+    addXp(15, true);
+    if (cardSolved.every(Boolean)) {
+      awardBadge("aktivitas");
+    }
+  } else if (!ok) {
+    addXp(0, false);
+  }
+  saveProgress();
+}
+
+function checkCard1(btn, isOk) {
+  btn.parentElement.querySelectorAll(".act-pill-btn").forEach(b => b.classList.remove("selected"));
+  btn.classList.add("selected");
+  showCardFeedback(0, isOk, isOk
+    ? "Tepat! Sistem operasi menjembatani aplikasi dengan perangkat keras agar printer dapat bekerja."
+    : "Kurang tepat. Sistem operasi bertugas mengelola sumber daya serta menghubungkan aplikasi ke hardware.");
+}
+
+function checkCard2(btn, isOk) {
+  btn.parentElement.querySelectorAll(".act-pill-btn").forEach(b => b.classList.remove("selected"));
+  btn.classList.add("selected");
+  showCardFeedback(1, isOk, isOk
+    ? "Benar! Perkembangan OS dimulai dari sistem batch awal, antarmuka teks (CLI), hingga antarmuka grafis (GUI)."
+    : "Urutan belum tepat. Perhatikan garis waktu dari langkah 1 menuju langkah 4.");
+}
+
+function checkCard3(btn, isOk) {
+  btn.parentElement.querySelectorAll(".act-pill-btn").forEach(b => b.classList.remove("selected"));
+  btn.classList.add("selected");
+  showCardFeedback(2, isOk, isOk
+    ? "Benar! Mengatur antrean proses CPU dan alokasi memori merupakan fungsi utama sistem operasi."
+    : "Belum tepat. Pembagian kerja CPU dan RAM justru dikelola langsung oleh sistem operasi.");
+}
+
+function checkCard4(btn, isOk) {
+  btn.parentElement.querySelectorAll(".act-pill-btn").forEach(b => b.classList.remove("selected"));
+  btn.classList.add("selected");
+  showCardFeedback(3, isOk, isOk
+    ? "Tepat! Kernel dan driver berada di lapisan inti untuk mengendalikan akses ke perangkat keras."
+    : "Kurang tepat. Lapisan inti yang berhubungan langsung dengan hardware adalah Kernel & Driver.");
+}
+
+function checkCard5(btn, isOk) {
+  btn.parentElement.querySelectorAll(".act-pill-btn").forEach(b => b.classList.remove("selected"));
+  btn.classList.add("selected");
+  showCardFeedback(4, isOk, isOk
+    ? "Tepat! Mencadangkan data penting mencegah hilangnya berkas pelanggan saat partisi diformat."
+    : "Berisiko! Mencabut flashdisk saat instalasi berlangsung dapat merusak berkas sistem.");
+}
+
+function checkCard6() {
+  const val = (document.getElementById("ans-5").value || "").trim().toLowerCase();
+  if (!val) {
+    showToast("Ketik nama bootloader terlebih dahulu sebelum memeriksa.");
+    return;
+  }
+  const ok = val === "grub";
+  showCardFeedback(5, ok, ok
+    ? "Tepat! GRUB adalah bootloader yang memuat kernel dan sistem operasi Debian saat booting."
+    : "Belum tepat. Ketik nama bootloader pada langkah ke-5 instalasi Debian.");
+}
+
+function checkCard7(btn, isOk) {
+  btn.parentElement.querySelectorAll(".act-pill-btn").forEach(b => b.classList.remove("selected"));
+  btn.classList.add("selected");
+  showCardFeedback(6, isOk, isOk
+    ? "Tepat! Memasang driver perangkat keras dan pembaruan sistem membuat audio serta tampilan layar optimal."
+    : "Kurang tepat. Menghapus akun pengguna tidak menyelesaikan masalah pengenalan perangkat keras.");
+}
+
+function checkCard8() {
+  const val = (document.getElementById("ans-7").value || "").trim().toLowerCase();
+  if (!val) {
+    showToast("Ketik perintah terminal terlebih dahulu sebelum memeriksa.");
+    return;
+  }
+  const ok = val === "ipconfig";
+  showCardFeedback(7, ok, ok
+    ? "Tepat! Perintah ipconfig menampilkan informasi konfigurasi alamat IP pada Windows."
+    : "Belum tepat. Periksa kembali daftar perintah Windows pada tabel di atas.");
+}
+
+function toggleCard(idx) {
+  if (understood[idx]) return;
+  understood[idx] = true;
+  addXp(5, true, "understood-" + idx);
+  playTone(493.88, 0.09, "sine");
+  saveProgress();
+  syncMaterialCardsUI();
+  updateGameStatsUI();
+}
+
+function syncMaterialCardsUI() {
+  document.querySelectorAll("#materialCards .material-card").forEach((card, i) => {
+    if (!card.querySelector(".next-card-btn")) {
+      const next = document.createElement("button");
+      next.type = "button";
+      next.className = "secondary next-card-btn";
+      next.textContent = i === 7 ? "Kembali ke Bagian 1" : "Lanjut ke Bagian Berikutnya";
+      next.onclick = () => {
+        const target = document.querySelector(`#materialCards [data-card="${i === 7 ? 0 : i + 1}"]`);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+      card.appendChild(next);
+    }
+    const done = !!understood[i];
+    card.classList.toggle("card-done", done);
+    const btn = card.querySelector(".understood-btn");
+    if (btn) {
+      btn.classList.toggle("checked", done);
+      btn.innerHTML = done ? `${svgIcon("check")} Selesai Dipelajari` : "Tandai Selesai";
+    }
+  });
+  const count = understood.filter(Boolean).length;
+  const mainBtn = document.getElementById("btnCompleteMaterial");
+  if (mainBtn) {
+    mainBtn.innerHTML = completed[1]
+      ? `Materi Selesai ${svgIcon("check")} (Lanjut ke Simulasi)`
+      : `Lanjut ke Praktik Simulasi (${count}/8 Selesai)`;
+  }
+}
+
+function completeNode(i) {
+  const nextScreens = ["material", "simulation", "video", "quiz"];
+  if (i === 1 && !understood.every(Boolean)) {
+    const sisa = 8 - understood.filter(Boolean).length;
+    showToast(`Masih ada ${sisa} bagian materi yang belum ditandai selesai.`);
+    return;
+  }
+  if (i === 2) {
+    const missing = [];
+    if (!(sim1BootDone && sim1PartDone)) missing.push("Simulasi 1 (Installer & Partisi)");
+    if (!sim2Done) missing.push("Simulasi 2 (Terminal Dasar)");
+    if (!(sim3LayerDone && sim3RamDone)) missing.push("Simulasi 3 (Lapisan OS & RAM)");
+    if (missing.length > 0) {
+      showToast("Selesaikan terlebih dahulu: " + missing.join(", ") + ".");
+      if (!(sim1BootDone && sim1PartDone)) switchSim(1);
+      else if (!sim2Done) switchSim(2);
+      else switchSim(3);
+      return;
+    }
+  }
+  if (!completed[i]) {
+    completed[i] = true;
+    addXp(25, true, "level-" + i);
+  }
+  unlocked = Math.max(unlocked, Math.min(i + 1, 4));
+  saveProgress();
+  renderMap();
+  updateLocks();
+  updateGameStatsUI();
+
+  if (i === 3) {
+    pauseLocalVideo();
+    if (!quizStarted) initQuizSession();
+  }
+  if (i < 4) {
+    const targetScreen = nextScreens[i];
+    if (targetScreen === "video") {
+      ensureVideoFrameLoaded();
+    }
+    scrollToSection(targetScreen);
+    if (targetScreen === "video") {
+      const vidEl = document.getElementById("localVideoPlayer");
+      if (vidEl && vidEl.readyState === 0) {
+        try { vidEl.load(); } catch (e) {}
+      }
+    }
+  }
+}
+
+/* Simulasi Tabs & 3 Simulasi Aman */
+function switchSim(num) {
+  [1, 2, 3].forEach(n => {
+    document.getElementById("tabSim" + n).classList.toggle("active", n === num);
+    document.getElementById("tabSim" + n).setAttribute("aria-selected", String(n === num));
+    document.getElementById("simPanel" + n).style.display = n === num ? "block" : "none";
+  });
+}
+
+function resetSim1() {
+  sim1BootDone = false;
+  sim1PartDone = false;
+  document.getElementById("sim1Step1").style.display = "block";
+  document.getElementById("sim1Step2").style.display = "none";
+  document.getElementById("sim1Badge").style.display = "none";
+  const fb = document.getElementById("sim1Fb");
+  fb.style.display = "none";
+}
+
+function sim1ChooseBoot(ok) {
+  if (sim1BootDone) return;
+  const fb = document.getElementById("sim1Fb");
+  fb.style.display = "block";
+  if (ok) {
+    sim1BootDone = true;
+    addXp(20, true, "sim1-boot");
+    fb.className = "act-fb ok";
+    fb.innerHTML = `${svgIcon("check")} Langkah 1 berhasil! Boot dari USB Installer siap dan data sudah dicadangkan. Silakan pilih partisi.`;
+    document.getElementById("sim1Step2").style.display = "block";
+  } else {
+    addXp(0, false);
+    fb.className = "act-fb err";
+    fb.innerHTML = `${svgIcon("cancel")} Mencabut media boot terlalu awal membuat proses instalasi gagal dimulai. Pilih opsi yang benar.`;
+  }
+}
+
+function sim1SelectPart(target) {
+  if (sim1PartDone) return;
+  const fb = document.getElementById("sim1Fb");
+  fb.style.display = "block";
+  if (target === "data") {
+    addXp(0, false);
+    fb.className = "act-fb err";
+    fb.innerHTML = `${svgIcon("cancel")} Peringatan: Memilih format pada DATA_KLIEN (380 GB) akan menghapus arsip pelanggan! Pilih partisi OS_SSD.`;
+    return;
+  }
+  sim1PartDone = true;
+  fb.className = "act-fb ok";
+  fb.innerHTML = `${svgIcon("check")} Tepat! Instalasi diarahkan ke OS_SSD (120 GB) sehingga partisi DATA_KLIEN (380 GB) tetap aman.`;
+  document.getElementById("sim1Badge").style.display = "block";
+  addXp(40, true, "sim1-partition");
+  awardBadge("partisi");
+  syncSimulationsUI();
+}
+
+function resetSim2() {
+  sim2Step = 1;
+  sim2Done = false;
+  sim2Cwd = "~/praktik";
+  sim2CreatedDirs = [];
+  sim2Fs = {"~": ["praktik"], "~/praktik": ["catatan_os.txt", "bahan_instalasi"], "~/praktik/bahan_instalasi": []};
+  document.getElementById("termPrompt").textContent = `siswa@smk:${sim2Cwd}$`;
+  document.getElementById("termLog").textContent =
+    "Terminal Praktik TKJ (Lingkungan simulasi aman).\nKetik 'help' untuk melihat daftar perintah yang tersedia.";
+  document.getElementById("sim2MissionText").innerHTML =
+    "<b>Tugas Aktif (1/3):</b> Ketik perintah <code>pwd</code> atau <code>ls</code> untuk memeriksa posisi direktori dan isi folder saat ini.";
+  document.getElementById("sim2Hint").style.display = "none";
+  document.getElementById("sim2Fb").style.display = "none";
+  document.getElementById("sim2Badge").style.display = "none";
+}
+
+function showSim2Hint() {
+  const h = document.getElementById("sim2Hint");
+  h.style.display = "block";
+  if (sim2Step === 1) h.textContent = "Bantuan Tugas 1: Ketik 'pwd' untuk melihat lokasi folder atau 'ls' untuk melihat isi folder.";
+  else if (sim2Step === 2) h.textContent = "Bantuan Tugas 2: Ketik 'mkdir tugas_os' lalu tekan Enter.";
+  else h.textContent = "Bantuan Tugas 3: Ketik 'ipconfig' untuk melihat konfigurasi IP jaringan.";
+}
+
+function runTermCmd() {
+  const inp = document.getElementById("termInput");
+  const raw = inp.value.trim();
+  const cmd = raw.toLowerCase();
+  if (!raw) return;
+  const log = document.getElementById("termLog");
+  const fb = document.getElementById("sim2Fb");
+  const cwd = sim2Cwd;
+  let out = "", ok = false;
+
+  if (cmd === "help") out = "Perintah tersedia: pwd, ls, cd <folder>, cd .., mkdir <nama>, ipconfig, clear.";
+  else if (cmd === "clear") { log.textContent = ""; inp.value = ""; return; }
+  else if (cmd === "pwd") {
+    out = cwd;
+    if (sim2Step === 1) { sim2Step = 2; ok = true; }
+  } else if (cmd === "ls" || cmd === "dir") {
+    out = (sim2Fs[cwd] || []).join("   ") || "(folder kosong)";
+    if (sim2Step === 1) { sim2Step = 2; ok = true; }
+  } else if (cmd.startsWith("cd ")) {
+    const dest = raw.slice(3).trim();
+    if (dest === "..") {
+      if (cwd === "~") out = "Sudah berada di direktori induk.";
+      else { sim2Cwd = cwd.slice(0, cwd.lastIndexOf("/")) || "~"; out = "Berpindah ke " + sim2Cwd; }
+    } else {
+      const next = cwd === "~" ? "~/" + dest : cwd + "/" + dest;
+      if (sim2Fs[next]) { sim2Cwd = next; out = "Berpindah ke " + next; }
+      else out = `Folder '${dest}' tidak ditemukan. Gunakan ls.`;
+    }
+  } else if (cmd.startsWith("mkdir ")) {
+    const name = raw.slice(6).trim();
+    const path = cwd === "~" ? "~/" + name : cwd + "/" + name;
+    if (!name || name.includes("/")) out = "Format: mkdir nama_folder.";
+    else if (sim2Fs[path]) out = "Folder sudah ada; duplikasi ditolak.";
+    else if (sim2Step !== 2) out = "Selesaikan tugas pwd/ls terlebih dahulu sebelum mkdir.";
+    else {
+      sim2Fs[path] = [];
+      sim2Fs[cwd].push(name);
+      sim2CreatedDirs.push(path);
+      sim2Step = 3;
+      ok = true;
+      out = `Folder ${name} berhasil dibuat.`;
+    }
+  } else if (cmd === "ipconfig") {
+    if (sim2Step !== 3) out = "Tugas pengecekan IP belum terbuka. Selesaikan pwd/ls lalu mkdir dahulu.";
+    else {
+      out = "IPv4 Address : 192.168.10.25\nSubnet Mask  : 255.255.255.0\nGateway      : 192.168.10.1";
+      sim2Done = true;
+      ok = true;
+    }
+  } else {
+    out = `Perintah '${raw}' tidak dikenali. Ketik help.`;
+  }
+
+  document.getElementById("termPrompt").textContent = `siswa@smk:${sim2Cwd}$`;
+  log.textContent += "\n" + cwd + "$ " + raw + "\n" + out;
+  log.scrollTop = log.scrollHeight;
+  inp.value = "";
+  fb.style.display = "block";
+
+  if (sim2Done) {
+    fb.className = "act-fb ok";
+    fb.innerHTML = `${svgIcon("check")} Semua tugas terminal telah selesai dijalankan.`;
+    document.getElementById("sim2Badge").style.display = "block";
+    awardBadge("terminal");
+    addXp(20, true, "sim2-m3");
+    syncSimulationsUI();
+  } else if (ok && sim2Step === 2) {
+    fb.className = "act-fb ok";
+    fb.innerHTML = `${svgIcon("check")} Tugas 1 selesai. Selanjutnya ketik <code>mkdir tugas_os</code>.`;
+    document.getElementById("sim2MissionText").innerHTML = "<b>Tugas Aktif (2/3):</b> Buat folder baru menggunakan perintah <code>mkdir tugas_os</code>.";
+    addXp(12, true, "sim2-m1");
+  } else if (ok && sim2Step === 3) {
+    fb.className = "act-fb ok";
+    fb.innerHTML = `${svgIcon("check")} Tugas 2 selesai. Selanjutnya ketik <code>ipconfig</code>.`;
+    document.getElementById("sim2MissionText").innerHTML = "<b>Tugas Aktif (3/3):</b> Periksa konfigurasi IP menggunakan perintah <code>ipconfig</code>.";
+    addXp(12, true, "sim2-m2");
+  } else {
+    fb.className = "act-fb err";
+    fb.innerHTML = `${svgIcon("cancel")} ${out}`;
+  }
+  saveProgress();
+}
+
+function resetSim3() {
+  sim3LayerDone = false;
+  sim3RamDone = false;
+  ramMb = 900;
+  closedRamApps = [];
+  document.querySelectorAll("#ramApps button").forEach(b => {
+    b.disabled = false;
+    b.textContent = `Tutup ${b.dataset.app} (${b.dataset.mb} MB)`;
+  });
+  document.querySelectorAll(".layer-interactive-btn").forEach(b => b.classList.remove("selected-layer"));
+  updateRamUI();
+  document.getElementById("sim3Fb").style.display = "none";
+  document.getElementById("sim3Badge").style.display = "none";
+}
+
+function pickOsLayer(layerKey, btn) {
+  if (sim3LayerDone) return;
+  document.querySelectorAll(".layer-interactive-btn").forEach(b => b.classList.remove("selected-layer"));
+  btn.classList.add("selected-layer");
+  const fb = document.getElementById("sim3Fb");
+  fb.style.display = "block";
+  if (layerKey === "kernel") {
+    sim3LayerDone = true;
+    fb.className = "act-fb ok";
+    fb.innerHTML = `${svgIcon("check")} Tepat! Kernel & Driver mengatur akses sumber daya inti dan komunikasi ke perangkat keras.`;
+    addXp(25, true, "sim3-kernel");
+  } else {
+    fb.className = "act-fb err";
+    fb.innerHTML = `${svgIcon("cancel")} Belum tepat. Pilih lapisan '3. Kernel & Driver Perangkat' sebagai inti penghubung hardware.`;
+    addXp(0, false);
+  }
+  checkSim3Complete();
+}
+
+function toggleRamApp(btn) {
+  if (sim3RamDone) return;
+  const app = btn.dataset.app, mb = Number(btn.dataset.mb);
+  if (closedRamApps.includes(app)) return;
+  closedRamApps.push(app);
+  ramMb = Math.max(0, ramMb - mb);
+  btn.disabled = true;
+  btn.innerHTML = `${svgIcon("check")} ${app} ditutup (${mb} MB)`;
+  updateRamUI();
+  const fb = document.getElementById("sim3Fb");
+  fb.style.display = "block";
+  if (ramMb <= 800) {
+    sim3RamDone = true;
+    fb.className = "act-fb ok";
+    fb.innerHTML = `${svgIcon("check")} Zona aman tercapai (${ramMb} MB). Aplikasi browser menggunakan memori paling besar (90 MB).`;
+    addXp(20, true, "sim3-ram");
+  } else {
+    fb.className = "act-fb err";
+    fb.innerHTML = `${svgIcon("cancel")} Pemakaian RAM masih ${ramMb} MB. Tutup aplikasi lain hingga &le; 800 MB.`;
+  }
+  checkSim3Complete();
+  saveProgress();
+}
+
+function updateRamUI() {
+  const pct = Math.round((ramMb / 1024) * 100);
+  const bar = document.getElementById("ramBar");
+  const statusEl = document.getElementById("ramStatusText");
+  document.getElementById("ramUsedText").textContent = `${ramMb} MB (${pct}%)`;
+  bar.style.width = pct + "%";
+  if (ramMb > 800) {
+    bar.style.backgroundColor = "#dc2626";
+    statusEl.textContent = "Beban Tinggi (> 800 MB)";
+  } else if (ramMb > 512) {
+    bar.style.backgroundColor = "#d97706";
+    statusEl.textContent = "Sedang";
+  } else {
+    bar.style.backgroundColor = "#16a34a";
+    statusEl.textContent = "Aman";
+  }
+}
+
+function checkSim3Complete() {
+  if (sim3LayerDone && sim3RamDone) {
+    document.getElementById("sim3Badge").style.display = "block";
+    awardBadge("arsitek");
+    syncSimulationsUI();
+  }
+}
+
+function updateLocks() {
+  const sectionIds = ["guide", "material", "simulation", "video", "quiz"];
+  const lockHints = [
+    "Pos 1 (Petunjuk) terkunci.",
+    "Pos 2 (Materi) terkunci — selesaikan Pos 1: Petunjuk untuk membukanya.",
+    "Pos 3 (Simulasi) terkunci — tandai semua 8 bagian materi & selesaikan Pos 2 untuk membukanya.",
+    "Pos 4 (Video) terkunci — selesaikan praktik di Pos 3: Simulasi terlebih dahulu.",
+    "Pos 5 (Kuis) terkunci — selesaikan Pos 4: Video terlebih dahulu."
+  ];
+
+  sectionIds.forEach((id, i) => {
+    const sec = document.getElementById(id);
+    if (!sec) return;
+    const isLocked = i > unlocked;
+    sec.classList.toggle("level-locked", isLocked);
+    let banner = sec.querySelector(":scope > .lock-banner");
+    if (isLocked) {
+      if (!banner) {
+        banner = document.createElement("div");
+        banner.className = "lock-banner";
+        sec.insertBefore(banner, sec.querySelector(".panel"));
+      }
+      banner.innerHTML = `${svgIcon("lock")} <span>${lockHints[i]}</span>`;
+    } else if (banner) {
+      banner.remove();
+    }
+  });
+
+  const activeIdx = getActiveNodeIndex();
+  document.querySelectorAll("#levelNav a").forEach(a => {
+    const navId = a.dataset.nav;
+    const idx = ["map", "guide", "material", "simulation", "video", "quiz"].indexOf(navId);
+    const levelIdx = idx - 1;
+    const locked = levelIdx >= 0 && levelIdx > unlocked;
+    const done = levelIdx >= 0 && completed[levelIdx];
+    const active = levelIdx >= 0 && levelIdx === activeIdx && !locked;
+
+    a.classList.toggle("locked-nav", locked);
+    a.classList.toggle("done-nav", done);
+    a.classList.toggle("active-nav", active);
+
+    if (navId === "map") {
+      a.innerHTML = `${svgIcon("map")} Peta`;
+    } else {
+      const labels = ["1. Petunjuk", "2. Materi", "3. Simulasi", "4. Video", "5. Kuis"];
+      const prefix = locked ? svgIcon("lock") : done ? svgIcon("check") : "";
+      a.innerHTML = `${prefix} ${labels[levelIdx]}`;
+    }
+
+    a.onclick = (e) => {
+      e.preventDefault();
+      if (locked) {
+        showToast("Pos ini masih terkunci. Selesaikan pos sebelumnya terlebih dahulu.");
+        return;
+      }
+      if (navId === "quiz" && !quizStarted) {
+        initQuizSession();
+      }
+      scrollToSection(navId);
+    };
+  });
+}
+
+function updateGameStatsUI() {
+  const simCompletedCount =
+    (sim1BootDone ? 1 : 0) +
+    (sim1PartDone ? 1 : 0) +
+    (sim2Done ? 1 : 0) +
+    ((sim3LayerDone && sim3RamDone) ? 1 : 0);
+  const totalUnits = 43;
+  const doneUnits =
+    (completed[0] ? 1 : 0) +
+    understood.filter(Boolean).length +
+    cardSolved.filter(Boolean).length +
+    simCompletedCount +
+    (completed[3] ? 1 : 0) +
+    Math.min(20, quizAnswered) +
+    (completed[4] ? 1 : 0);
+
+  const pct = Math.min(100, Math.round((doneUnits / totalUnits) * 100));
+  const stars =
+    (completed[0] ? 1 : 0) +
+    (completed[1] ? 1 : 0) +
+    (completed[2] ? 1 : 0) +
+    (completed[3] ? 1 : 0) +
+    quizStars;
+
+  document.getElementById("progressPercent").textContent = pct + "%";
+  document.getElementById("globalProgressBar").style.width = pct + "%";
+  document.getElementById("xpCount").innerHTML = `${svgIcon("award")} ${xp} XP`;
+  document.getElementById("streakCount").innerHTML = `${svgIcon("star")} Streak ${streak}`;
+  document.getElementById("starCount").innerHTML = `${svgIcon("star")} ${stars} / 6 Bintang`;
+}
+
+function syncSimulationsUI() {
+  if (sim1BootDone) {
+    document.getElementById("sim1Step2").style.display = "block";
+    const fb1 = document.getElementById("sim1Fb");
+    fb1.style.display = "block";
+    fb1.className = "act-fb ok";
+    fb1.innerHTML = sim1PartDone
+      ? `${svgIcon("check")} Tepat! Instalasi diarahkan ke OS_SSD (120 GB) sehingga partisi DATA_KLIEN (380 GB) tetap aman.`
+      : `${svgIcon("check")} Langkah 1 berhasil! Boot dari USB Installer siap dan data sudah dicadangkan. Silakan pilih partisi.`;
+  }
+  if (sim1PartDone) {
+    document.getElementById("sim1Badge").style.display = "block";
+  }
+  const t1 = document.getElementById("tabSim1");
+  const t2 = document.getElementById("tabSim2");
+  const t3 = document.getElementById("tabSim3");
+  if (t1) t1.innerHTML = `${sim1BootDone && sim1PartDone ? svgIcon("check") : ""} 1. Installer &amp; Partisi`;
+  if (t2) t2.innerHTML = `${sim2Done ? svgIcon("check") : ""} 2. Terminal Dasar`;
+  if (t3) t3.innerHTML = `${sim3LayerDone && sim3RamDone ? svgIcon("check") : ""} 3. Lapisan OS &amp; RAM`;
+
+  document.getElementById("termPrompt").textContent = `siswa@smk:${sim2Cwd}$`;
+  const fb2 = document.getElementById("sim2Fb");
+  if (sim2Done) {
+    document.getElementById("sim2MissionText").innerHTML = "<b>Tugas Selesai (3/3):</b> Semua tugas terminal telah selesai dijalankan.";
+    fb2.style.display = "block";
+    fb2.className = "act-fb ok";
+    fb2.innerHTML = `${svgIcon("check")} Semua tugas terminal telah selesai dijalankan.`;
+    document.getElementById("sim2Badge").style.display = "block";
+  } else if (sim2Step === 2) {
+    document.getElementById("sim2MissionText").innerHTML = "<b>Tugas Aktif (2/3):</b> Buat folder baru menggunakan perintah <code>mkdir tugas_os</code>.";
+  } else if (sim2Step === 3) {
+    document.getElementById("sim2MissionText").innerHTML = "<b>Tugas Aktif (3/3):</b> Periksa konfigurasi IP menggunakan perintah <code>ipconfig</code>.";
+  }
+
+  updateRamUI();
+  if (closedRamApps.length) {
+    document.querySelectorAll("#ramApps button").forEach(b => {
+      if (closedRamApps.includes(b.dataset.app)) {
+        b.disabled = true;
+        b.innerHTML = `${svgIcon("check")} ${b.dataset.app} ditutup (${b.dataset.mb} MB)`;
+      }
+    });
+  }
+  if (sim3LayerDone && sim3RamDone) {
+    const fb3 = document.getElementById("sim3Fb");
+    fb3.style.display = "block";
+    fb3.className = "act-fb ok";
+    fb3.innerHTML = `${svgIcon("check")} Hebat! Lapisan Kernel & Driver teridentifikasi dan beban RAM berada di zona aman (${ramMb} MB).`;
+  } else if (sim3LayerDone || sim3RamDone) {
+    const fb3 = document.getElementById("sim3Fb");
+    fb3.style.display = "block";
+    fb3.className = "act-fb ok";
+    fb3.innerHTML = sim3LayerDone
+      ? `${svgIcon("check")} Kernel & Driver telah dipilih. Atur beban RAM ke zona aman (&le; 800 MB) untuk menuntaskan simulasi.`
+      : `${svgIcon("check")} Beban RAM terpantau. Pilih lapisan '3. Kernel & Driver Perangkat' untuk melengkapi simulasi.`;
+  }
+  checkSim3Complete();
+}
+
+/* Pre-Test Singkat */
+function buildShuffledPretest() {
+  return shuffle(rawPretestBank).map(item => {
+    const shuffledTexts = shuffle([...item.opts]);
+    const correctText = item.opts[item.ans];
+    const correctIdx = shuffledTexts.indexOf(correctText);
+    return {
+      q: item.q,
+      opts: shuffledTexts,
+      ans: correctIdx
+    };
+  });
+}
+
+const OPTION_LETTERS = ["A", "B", "C", "D", "E"];
+function setOptionButtonContent(btn, optIndex, text, iconKey = "") {
+  btn.textContent = "";
+  if (iconKey) {
+    const img = document.createElement("img");
+    img.src = ICONS[iconKey];
+    img.alt = "";
+    img.setAttribute("aria-hidden", "true");
+    img.className = "ui-icon";
+    btn.appendChild(img);
+  }
+  const badge = document.createElement("span");
+  badge.className = "opt-label";
+  badge.textContent = OPTION_LETTERS[optIndex] + ".";
+  const body = document.createElement("span");
+  body.className = "opt-text";
+  body.textContent = text;
+  btn.appendChild(badge);
+  btn.appendChild(body);
+}
+
+function renderPretest() {
+  const wrap = document.getElementById("pretestQuestions");
+  if (!wrap) return;
+  if (!Array.isArray(pretestQuestions) || pretestQuestions.length !== 5) {
+    pretestQuestions = buildShuffledPretest();
+    pretestAnswers = Array(5).fill(null);
+  }
+  wrap.textContent = "";
+  pretestQuestions.forEach((q, qi) => {
+    const box = document.createElement("div");
+    box.className = "pretest-question";
+    const title = document.createElement("p");
+    title.textContent = `${qi + 1}. ${q.q}`;
+    box.appendChild(title);
+    const opts = document.createElement("div");
+    opts.className = "pretest-options";
+    q.opts.forEach((v, oi) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const isSelected = pretestAnswers[qi] === oi;
+      let iconKey = isSelected ? "check" : "";
+      btn.disabled = pretestSubmitted;
+      btn.setAttribute("aria-pressed", String(isSelected));
+      if (pretestSubmitted) {
+        if (oi === q.ans) {
+          btn.classList.add("pretest-correct");
+          iconKey = "check";
+        } else if (isSelected && oi !== q.ans) {
+          btn.classList.add("pretest-wrong");
+          iconKey = "cancel";
+        } else {
+          iconKey = "";
+        }
+      }
+      setOptionButtonContent(btn, oi, v, iconKey);
+      btn.onclick = () => {
+        if (pretestSubmitted) return;
+        pretestAnswers[qi] = oi;
+        playTone(523.25, 0.08, "triangle");
+        renderPretest();
+      };
+      opts.appendChild(btn);
+    });
+    box.appendChild(opts);
+    wrap.appendChild(box);
+  });
+  const submit = document.getElementById("submitPretestBtn");
+  if (submit) submit.disabled = pretestSubmitted;
+  if (pretestSubmitted) {
+    document.getElementById("pretestSummary").textContent = `Skor Pre-Test: ${pretestScore}/100`;
+  } else {
+    document.getElementById("pretestSummary").textContent = "";
+  }
+}
+
+function submitPretest() {
+  if (pretestSubmitted) return;
+  if (pretestAnswers.some(v => v === null)) {
+    showToast("Lengkapi kelima jawaban pre-test terlebih dahulu.");
+    return;
+  }
+  const right = pretestAnswers.reduce((n, v, i) => n + (v === pretestQuestions[i].ans ? 1 : 0), 0);
+  pretestScore = Math.round((right / pretestQuestions.length) * 100);
+  pretestSubmitted = true;
+  saveProgress();
+  renderPretest();
+}
+
+/* KUIS & PENILAIAN */
+function shuffle(a) {
+  const x = [...a];
+  for (let i = x.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [x[i], x[j]] = [x[j], x[i]];
+  }
+  return x;
+}
+
+function getCardRefForQuestion(qText) {
+  const t = qText.toLowerCase();
+  if (t.includes("dimaksud dengan sistem operasi") || t.includes("termasuk contoh sistem operasi")) return { label: "Bagian 1: Pengertian OS", card: 0 };
+  if (t.includes("kernel") || t.includes("driver") || t.includes("gui")) return { label: "Bagian 3 & 4: Fungsi & Struktur OS", card: 3 };
+  if (t.includes("debian") || t.includes("grub")) return { label: "Bagian 6: Instalasi Debian 10", card: 5 };
+  if (t.includes("partisi") || t.includes("cadangkan") || t.includes("bios") || t.includes("flashdisk") || t.includes("booting") || t.includes("bahasa")) return { label: "Bagian 5: Instalasi Windows", card: 4 };
+  if (t.includes("pembaruan")) return { label: "Bagian 7: Konfigurasi Pasca-Instalasi", card: 6 };
+  if (t.includes("ipconfig") || t.includes("ls") || t.includes("mkdir")) return { label: "Bagian 8: Perintah Dasar CLI", card: 7 };
+  return { label: "Bagian 3: Fungsi OS", card: 2 };
+}
+
+function shuffleBankItem(item) {
+  const [qText, optsArr, correctIdx, explainText] = item;
+  const correctAnswerText = optsArr[correctIdx];
+  const shuffledTexts = shuffle([...optsArr]);
+  const newAnsIdx = shuffledTexts.indexOf(correctAnswerText);
+  return [qText, shuffledTexts, newAnsIdx, explainText];
+}
+
+function initQuizSession() {
+  if (!completed[3]) return;
+  quizStarted = true;
+  quizFinished = false;
+  scoreSent = false;
+  quizStartedAt = Date.now();
+  questions = shuffle(bank).slice(0, 20).map(shuffleBankItem);
+  current = 0;
+  score = 0;
+  answersLog = [];
+  quizAnswered = 0;
+  saveProgress();
+  updateGameStatsUI();
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[current];
+  document.getElementById("qCount").textContent = `Soal ${current + 1} dari ${questions.length}`;
+  document.getElementById("liveScore").textContent = score + " poin";
+  document.getElementById("progress").style.width = (current / questions.length * 100) + "%";
+  document.getElementById("question").textContent = q[0];
+  const a = document.getElementById("answers");
+  a.innerHTML = "";
+  const fb = document.getElementById("feedback");
+  fb.className = "feedback";
+  fb.innerHTML = "";
+  document.getElementById("nextQuestion").style.display = "none";
+  q[1].forEach((v, i) => {
+    const b = document.createElement("button");
+    b.className = "answer";
+    setOptionButtonContent(b, i, v);
+    b.onclick = () => choose(i);
+    a.appendChild(b);
+  });
+}
+
+function choose(index) {
+  if (answersLog[current]) return;
+  const q = questions[current];
+  const correct = index === q[2];
+  if (correct) {
+    score += 5;
+    addXp(10, true);
+  } else {
+    addXp(0, false);
+  }
+  answersLog.push({
+    q: q[0],
+    chosen: q[1][index],
+    correct: q[1][q[2]],
+    ok: correct,
+    explain: q[3],
+    rawItem: q
+  });
+  quizAnswered = Math.min(20, answersLog.length);
+  saveProgress();
+  updateGameStatsUI();
+
+  document.querySelectorAll(".answer").forEach((b, i) => {
+    b.disabled = true;
+    if (i === q[2]) b.classList.add("correct");
+    if (i === index && !correct) b.classList.add("wrong");
+  });
+
+  const f = document.getElementById("feedback");
+  f.className = "feedback show " + (correct ? "good" : "bad");
+  f.innerHTML = correct
+    ? `<b>${svgIcon("check")} Tepat! +5 poin</b><br>${q[3]}`
+    : `<b>${svgIcon("cancel")} Kurang tepat. Jawaban yang benar: ${OPTION_LETTERS[q[2]]}. ${q[1][q[2]]}</b><br>${q[3]}`;
+
+  document.getElementById("liveScore").textContent = score + " poin";
+  const nextBtn = document.getElementById("nextQuestion");
+  nextBtn.style.display = "inline-flex";
+  nextBtn.textContent = current === questions.length - 1 ? "Lihat Hasil Akhir" : "Soal Berikutnya";
+}
+
+function nextQ() {
+  current++;
+  saveProgress();
+  if (current < questions.length) renderQuestion();
+  else finishQuiz();
+}
+
+function sendScore() {
+  if (scoreSent || !SHEET_URL || !SHEET_URL.endsWith("/exec")) return;
+  const payload = {
+    name: student,
+    class: studentClass,
+    score: String(score),
+    correct: String(score / 5),
+    total: String(questions.length),
+    pretestScore: String(pretestScore ?? ""),
+    xp: String(xp),
+    badges: String(badges.length),
+    durationSeconds: String(quizStartedAt ? Math.round((Date.now() - quizStartedAt) / 1000) : 0),
+    timestamp: new Date().toISOString()
+  };
+  pendingScorePayload = payload;
+  saveProgress();
+  if (!navigator.onLine) {
+    showToast("Skor disimpan sementara; akan dikirim saat koneksi pulih.");
+    return;
+  }
+  scoreSent = true;
+  pendingScorePayload = null;
+  saveProgress();
+  fetch(SHEET_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+    body: new URLSearchParams(payload).toString(),
+    keepalive: true
+  }).catch(() => {
+    scoreSent = false;
+    pendingScorePayload = payload;
+    saveProgress();
+    showToast("Pengiriman tertunda; akan dicoba lagi saat online.");
+  });
+}
+
+function retryPendingScore() {
+  if (!pendingScorePayload || scoreSent || !navigator.onLine) return;
+  const payload = pendingScorePayload;
+  scoreSent = true;
+  pendingScorePayload = null;
+  saveProgress();
+  fetch(SHEET_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+    body: new URLSearchParams(payload).toString(),
+    keepalive: true
+  }).catch(() => {
+    scoreSent = false;
+    pendingScorePayload = payload;
+    saveProgress();
+  });
+}
+window.addEventListener("online", retryPendingScore);
+
+function finishQuiz() {
+  if (quizFinished) return;
+  quizFinished = true;
+  document.body.classList.add("quiz-finished");
+  document.getElementById("progress").style.width = "100%";
+  document.getElementById("finalScore").textContent = score + " / 100";
+  document.getElementById("resultName").textContent = student + " • " + studentClass;
+  document.getElementById("correctCount").textContent = `Jawaban benar: ${score / 5} dari ${questions.length} soal`;
+
+  if (pretestScore !== null) {
+    const diff = score - pretestScore;
+    const sign = diff > 0 ? `+${diff}` : String(diff);
+    document.getElementById("prePostCompare").innerHTML =
+      `Perbandingan Pre-Test (${pretestScore}) &rarr; Post-Test (${score}) : selisih ${sign} poin`;
+  } else {
+    document.getElementById("prePostCompare").textContent = "Skor Post-Test: " + score + " / 100";
+  }
+
+  completed[4] = true;
+  quizStars = score >= 80 ? 3 : score >= 60 ? 2 : 1;
+  if (score >= 80) awardBadge("juara");
+
+  document.getElementById("resultStars").innerHTML = `${svgIcon("star").repeat(quizStars)} (${quizStars} dari 3 Bintang Kuis)`;
+  document.getElementById("resultMessage").textContent =
+    score >= 80
+      ? "Sangat baik! Kamu sudah menguasai materi instalasi dan konsep sistem operasi."
+      : score >= 60
+      ? "Cukup baik! Tinjau kembali pembahasan pada soal yang masih keliru."
+      : "Perlu latihan tambahan. Pelajari kembali materi dan coba kuis ulang.";
+
+  const wrongItems = answersLog.filter(a => !a.ok);
+  const weakBox = document.getElementById("weakTopicsLinks");
+  weakBox.innerHTML = "";
+  if (wrongItems.length === 0) {
+    weakBox.innerHTML = "<span style='color:#166534;font-weight:700'>Semua jawaban benar! Tidak ada materi yang perlu diulang.</span>";
+    document.getElementById("btnRetryWrong").style.display = "none";
+  } else {
+    document.getElementById("btnRetryWrong").style.display = "inline-flex";
+    const seenCards = new Set();
+    wrongItems.forEach(w => {
+      const ref = getCardRefForQuestion(w.q);
+      if (!seenCards.has(ref.card)) {
+        seenCards.add(ref.card);
+        const link = document.createElement("a");
+        link.className = "weak-topic-link";
+        link.href = "#material";
+        link.innerHTML = `${svgIcon("book")} ${ref.label}`;
+        link.onclick = (e) => {
+          e.preventDefault();
+          scrollToSection("material");
+        };
+        weakBox.appendChild(link);
+      }
+    });
+  }
+
+  const r = document.getElementById("review");
+  r.innerHTML = "";
+  answersLog.forEach((a, i) => {
+    const d = document.createElement("div");
+    d.className = "note";
+    d.style.margin = "9px 0";
+    const statusLine = a.ok
+      ? `${svgIcon("check")} Benar`
+      : `${svgIcon("cancel")} Jawabanmu: ${a.chosen}`;
+    d.innerHTML = `<b>${i + 1}. ${a.q}</b><br>${statusLine}<br><b>Jawaban benar: ${a.correct}</b><br><span class="small">${a.explain}</span>`;
+    r.appendChild(d);
+  });
+
+  launchConfetti();
+  saveProgress();
+  renderMap();
+  renderBadges();
+  updateLocks();
+  updateGameStatsUI();
+  completionCode = `${student} | ${studentClass} | ${score}/100 | ${new Date().toLocaleDateString("id-ID")}`;
+  document.getElementById("completionCode").textContent = "Bukti selesai: " + completionCode;
+  saveProgress();
+  sendScore();
+  scrollToSection("result");
+}
+
+function restoreAnsweredView(last) {
+  const q = questions[current];
+  if (!q) return;
+  document.querySelectorAll(".answer").forEach((b, i) => {
+    b.disabled = true;
+    if (i === q[2]) b.classList.add("correct");
+    if (q[1][i] === last.chosen && !last.ok) b.classList.add("wrong");
+  });
+  const f = document.getElementById("feedback");
+  f.className = "feedback show " + (last.ok ? "good" : "bad");
+  f.innerHTML = (last.ok ? `${svgIcon("check")} Tepat. ` : `${svgIcon("cancel")} Kurang tepat. Jawaban benar: ${last.correct}. `) + last.explain;
+  const n = document.getElementById("nextQuestion");
+  n.style.display = "inline-flex";
+  n.textContent = current === questions.length - 1 ? "Lihat Hasil Akhir" : "Soal Berikutnya";
+}
+
+function restoreResultView() {
+  document.body.classList.add("quiz-finished");
+  document.getElementById("finalScore").textContent = score + " / 100";
+  document.getElementById("resultName").textContent = student + " • " + studentClass;
+  document.getElementById("correctCount").textContent = `Jawaban benar: ${score / 5} dari ${questions.length} soal`;
+  if (pretestScore !== null) {
+    const diff = score - pretestScore;
+    const sign = diff > 0 ? `+${diff}` : String(diff);
+    document.getElementById("prePostCompare").innerHTML =
+      `Perbandingan Pre-Test (${pretestScore}) &rarr; Post-Test (${score}) : selisih ${sign} poin`;
+  } else {
+    document.getElementById("prePostCompare").textContent = "Skor Post-Test: " + score + " / 100";
+  }
+  document.getElementById("resultStars").innerHTML = `${svgIcon("star").repeat(quizStars)} (${quizStars} dari 3 Bintang Kuis)`;
+  document.getElementById("resultMessage").textContent =
+    score >= 80
+      ? "Sangat baik! Kamu sudah menguasai materi instalasi dan konsep sistem operasi."
+      : score >= 60
+      ? "Cukup baik! Tinjau kembali pembahasan pada soal yang masih keliru."
+      : "Perlu latihan tambahan. Pelajari kembali materi dan coba kuis ulang.";
+  document.getElementById("completionCode").textContent = "Bukti selesai: " + (completionCode || `${student} | ${studentClass} | ${score}/100`);
+
+  const wrongItems = answersLog.filter(a => !a.ok);
+  const weakBox = document.getElementById("weakTopicsLinks");
+  weakBox.innerHTML = "";
+  if (wrongItems.length === 0) {
+    weakBox.innerHTML = "<span style='color:#166534;font-weight:700'>Semua jawaban benar! Tidak ada materi yang perlu diulang.</span>";
+    document.getElementById("btnRetryWrong").style.display = "none";
+  } else {
+    document.getElementById("btnRetryWrong").style.display = "inline-flex";
+    const seenCards = new Set();
+    wrongItems.forEach(w => {
+      const ref = getCardRefForQuestion(w.q);
+      if (!seenCards.has(ref.card)) {
+        seenCards.add(ref.card);
+        const link = document.createElement("a");
+        link.className = "weak-topic-link";
+        link.href = "#material";
+        link.innerHTML = `${svgIcon("book")} ${ref.label}`;
+        link.onclick = (e) => {
+          e.preventDefault();
+          scrollToSection("material");
+        };
+        weakBox.appendChild(link);
+      }
+    });
+  }
+
+  const r = document.getElementById("review");
+  r.innerHTML = "";
+  answersLog.forEach((x, i) => {
+    const d = document.createElement("div");
+    d.className = "note";
+    const statusLine = x.ok
+      ? `${svgIcon("check")} Benar`
+      : `${svgIcon("cancel")} Jawabanmu: ${x.chosen}`;
+    d.innerHTML = `<b>${i + 1}. ${x.q}</b><br>${statusLine}<br><b>Jawaban benar: ${x.correct}</b><br><span class="small">${x.explain}</span>`;
+    r.appendChild(d);
+  });
+}
+
+function retryWrongQuestions() {
+  const items = shuffle(answersLog.filter(a => !a.ok && a.rawItem).map(a => a.rawItem));
+  if (!items.length) return;
+  let i = 0, practiceScore = 0;
+  const qEl = document.getElementById("question"), aEl = document.getElementById("answers"), fb = document.getElementById("feedback"), next = document.getElementById("nextQuestion");
+  function draw() {
+    const q = items[i];
+    document.getElementById("qCount").textContent = `Latihan ${i + 1}/${items.length} • Mode latihan`;
+    qEl.textContent = q[0];
+    aEl.textContent = "";
+    fb.className = "feedback";
+    fb.textContent = "";
+    next.style.display = "none";
+    q[1].forEach((v, j) => {
+      const btn = document.createElement("button");
+      btn.className = "answer";
+      setOptionButtonContent(btn, j, v);
+      btn.onclick = () => {
+        [...aEl.children].forEach((x, k) => {
+          x.disabled = true;
+          if (k === q[2]) x.classList.add("correct");
+          if (k === j && j !== q[2]) x.classList.add("wrong");
+        });
+        if (j === q[2]) practiceScore += 5;
+        fb.className = "feedback show " + (j === q[2] ? "good" : "bad");
+        fb.innerHTML = (j === q[2] ? `${svgIcon("check")} Tepat. ` : `${svgIcon("cancel")} Kurang tepat. Jawaban benar: ${q[1][q[2]]}. `) + q[3];
+        next.style.display = "inline-flex";
+        next.textContent = i === items.length - 1 ? "Selesai Latihan" : "Berikutnya";
+      };
+      aEl.appendChild(btn);
+    });
+  }
+  next.onclick = () => {
+    i++;
+    if (i < items.length) draw();
+    else {
+      qEl.textContent = `Latihan selesai: ${practiceScore}/${items.length * 5}. Skor resmi tidak berubah.`;
+      aEl.textContent = "";
+      fb.className = "feedback show good";
+      fb.textContent = "Mode latihan hanya untuk memperdalam pemahaman.";
+      next.style.display = "none";
+    }
+  };
+  document.body.classList.remove("quiz-finished");
+  draw();
+  scrollToSection("quiz");
+}
+
+function launchConfetti() {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const colors = ["#e85d4a", "#f2c66d", "#267841", "#2b6777"];
+  for (let i = 0; i < 42; i++) {
+    const bit = document.createElement("i");
+    bit.className = "confetti-bit";
+    bit.style.left = Math.random() * 100 + "vw";
+    bit.style.background = colors[i % colors.length];
+    bit.style.animationDelay = (Math.random() * 0.8) + "s";
+    document.body.appendChild(bit);
+    setTimeout(() => bit.remove(), 2900);
+  }
+}
+
+function restartAll() {
+  document.body.classList.remove("quiz-finished");
+  document.body.classList.remove("logged-in");
+  student = "";
+  studentClass = "";
+  unlocked = 0;
+  completed = [false, false, false, false, false];
+  understood = Array(8).fill(false);
+  cardSolved = Array(8).fill(false);
+  xp = 0;
+  streak = 0;
+  badges = [];
+  quizAnswered = 0;
+  quizStars = 0;
+  quizStarted = false;
+  pretestScore = null;
+  pretestQuestions = buildShuffledPretest();
+  pretestAnswers = Array(5).fill(null);
+  pretestSubmitted = false;
+  xpAwards = [];
+  quizFinished = false;
+  scoreSent = false;
+  pendingScorePayload = null;
+  questions = [];
+  current = 0;
+  score = 0;
+  answersLog = [];
+  resetSim1();
+  resetSim2();
+  resetSim3();
+  const btnVid = document.getElementById("btnCompleteVideo");
+  if (btnVid) {
+    btnVid.disabled = true;
+    btnVid.textContent = "Tonton Video Terlebih Dahulu";
+  }
+  const vidStat = document.getElementById("videoWatchStatus");
+  if (vidStat) {
+    vidStat.textContent = "Putar video pembelajaran hingga selesai (atau minimal 15 detik) untuk membuka tombol lanjut ke kuis.";
+  }
+  try {
+    sessionStorage.removeItem(SESSION_KEY);
+  } catch (e) {}
+  document.getElementById("sim1Step1").style.display = "block";
+  document.getElementById("sim2MissionText").innerHTML =
+    "<b>Tugas Aktif (1/3):</b> Ketik perintah <code>pwd</code> atau <code>ls</code> untuk memeriksa posisi direktori dan isi folder saat ini.";
+  document.getElementById("pretestSummary").textContent = "";
+  document.getElementById("username").value = "";
+  document.getElementById("classroom").value = "";
+  stopMusic();
+  document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === "login"));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+let useFallbackSynth = false;
+
+function toggleMusic() {
+  if (musicOn) stopMusic();
+  else startMusic();
+}
+
+function startMusic() {
+  const bgAudio = document.getElementById("bgMusicAudio");
+  const btn = document.getElementById("musicBtn");
+  musicOn = true;
+  if (btn) btn.innerHTML = `${svgIcon("music")} Musik Latar: ON`;
+
+  if (bgAudio && !useFallbackSynth) {
+    bgAudio.volume = 0.45;
+    const playPromise = bgAudio.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        useFallbackSynth = true;
+        startDoraMelodySynth();
+      });
+      return;
+    }
+  }
+  startDoraMelodySynth();
+}
+
+function startDoraMelodySynth() {
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+
+    const doraMelody = [
+      { f: 392.00, d: 0.22 }, { f: 329.63, d: 0.22 },
+      { f: 392.00, d: 0.22 }, { f: 329.63, d: 0.22 },
+      { f: 392.00, d: 0.22 }, { f: 440.00, d: 0.22 },
+      { f: 392.00, d: 0.22 }, { f: 329.63, d: 0.22 },
+      { f: 293.66, d: 0.25 }, { f: 261.63, d: 0.45 },
+      { f: 0,      d: 0.18 }, { f: 392.00, d: 0.22 },
+      { f: 329.63, d: 0.22 }, { f: 392.00, d: 0.22 },
+      { f: 329.63, d: 0.22 }, { f: 440.00, d: 0.25 },
+      { f: 493.88, d: 0.25 }, { f: 523.25, d: 0.45 },
+      { f: 0,      d: 0.25 }
+    ];
+
+    let step = 0;
+    const playNextNote = () => {
+      if (!musicOn) return;
+      const note = doraMelody[step % doraMelody.length];
+      step++;
+
+      if (note.f > 0) {
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = "triangle";
+        o.frequency.value = note.f;
+        g.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + note.d);
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.start();
+        o.stop(audioCtx.currentTime + note.d + 0.02);
+      }
+      musicTimer = setTimeout(playNextNote, note.d * 1000 + 30);
+    };
+
+    clearTimeout(musicTimer);
+    playNextNote();
+  } catch (e) {
+    showToast("Audio tidak didukung browser ini.");
+  }
+}
+
+function stopMusic() {
+  musicOn = false;
+  clearTimeout(musicTimer);
+  clearInterval(musicTimer);
+  const bgAudio = document.getElementById("bgMusicAudio");
+  if (bgAudio) bgAudio.pause();
+  const b = document.getElementById("musicBtn");
+  if (b) b.innerHTML = `${svgIcon("music")} Musik Latar: OFF`;
+}
+
+document.addEventListener("keydown", e => {
+  const tab = e.target.closest && e.target.closest('[role="tab"]');
+  if (!tab) return;
+  if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+    e.preventDefault();
+    const n = Number(tab.id.replace("tabSim", ""));
+    const next = e.key === "ArrowRight" ? (n % 3) + 1 : ((n + 1) % 3) + 1;
+    switchSim(next);
+    document.getElementById("tabSim" + next).focus();
+  }
+});
+
+function syncAppHeaderHeight() {
+  const header = document.getElementById("appHeader");
+  if (header && document.body.classList.contains("logged-in")) {
+    document.body.style.setProperty("--app-header-height", header.offsetHeight + "px");
+  }
+}
+window.addEventListener("resize", syncAppHeaderHeight);
+window.addEventListener("orientationchange", () => setTimeout(syncAppHeaderHeight, 150));
+
+document.addEventListener("DOMContentLoaded", () => {
+  const header = document.getElementById("appHeader");
+  if (header && "ResizeObserver" in window) {
+    new ResizeObserver(syncAppHeaderHeight).observe(header);
+  }
+  if (restoreProgress()) {
+    document.getElementById("username").value = student;
+    document.getElementById("classroom").value = studentClass;
+    enterAdventure(false);
+    if (quizFinished) restoreResultView();
+    retryPendingScore();
+  } else {
+    window.scrollTo(0, 0);
+  }
+});
+</script>
+
+<!-- Audio Lagu Tema Dora -->
+<audio id="bgMusicAudio" loop preload="auto">
+  <source src="lagu-dora.mp3" type="audio/mpeg">
+  <source src="lagu-dora.ogg" type="audio/ogg">
+  <source src="lagu-dora.mp4" type="audio/mp4">
+</audio>
+<script>
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) pauseLocalVideo();
+});
+window.addEventListener("pagehide", pauseLocalVideo);
+</script>
+</body>
+</html>
