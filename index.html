@@ -2080,7 +2080,7 @@ Ketik 'help' untuk melihat daftar perintah yang tersedia.</div>
 </section>
 
 <script>
-const SHEET_URL = "https://script.google.com/macros/s/AKfycbwWECne1ZP51a4bzEstIkd1S8_r6LIC_SfbDeTMlF3wkT1AQkFBu6nRDAA7QsH3YuLZOQ/exec";
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbxprtzTrWUMsvGNWHV9bgXE9XotMU79hnGL-1rZ_hlSITKORQjjXyJsNJkN5pZF8ZLVwA/exec";
 const VIDEO_ID = "6TWi06-KwNI";
 
 /* Helper pembuat tag <img> SVG dari folder icons/ */
@@ -3686,6 +3686,33 @@ function nextQ() {
   else finishQuiz();
 }
 
+function postPayloadToSheet(payload, notifyOnError = false) {
+  const formBody = new URLSearchParams(payload);
+  scoreSent = true;
+  pendingScorePayload = null;
+  saveProgress();
+
+  if (navigator.sendBeacon) {
+    const blob = new Blob([formBody.toString()], {
+      type: "application/x-www-form-urlencoded;charset=UTF-8"
+    });
+    if (navigator.sendBeacon(SHEET_URL, blob)) return;
+  }
+
+  fetch(SHEET_URL, {
+    method: "POST",
+    mode: "no-cors",
+    body: formBody
+  }).catch(() => {
+    scoreSent = false;
+    pendingScorePayload = payload;
+    saveProgress();
+    if (notifyOnError) {
+      showToast("Pengiriman tertunda; akan dicoba lagi saat online.");
+    }
+  });
+}
+
 function sendScore() {
   if (scoreSent || !SHEET_URL || !SHEET_URL.endsWith("/exec")) return;
   const payload = {
@@ -3706,40 +3733,12 @@ function sendScore() {
     showToast("Skor disimpan sementara; akan dikirim saat koneksi pulih.");
     return;
   }
-  scoreSent = true;
-  pendingScorePayload = null;
-  saveProgress();
-  fetch(SHEET_URL, {
-    method: "POST",
-    mode: "no-cors",
-    headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
-    body: new URLSearchParams(payload).toString(),
-    keepalive: true
-  }).catch(() => {
-    scoreSent = false;
-    pendingScorePayload = payload;
-    saveProgress();
-    showToast("Pengiriman tertunda; akan dicoba lagi saat online.");
-  });
+  postPayloadToSheet(payload, true);
 }
 
 function retryPendingScore() {
   if (!pendingScorePayload || scoreSent || !navigator.onLine) return;
-  const payload = pendingScorePayload;
-  scoreSent = true;
-  pendingScorePayload = null;
-  saveProgress();
-  fetch(SHEET_URL, {
-    method: "POST",
-    mode: "no-cors",
-    headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
-    body: new URLSearchParams(payload).toString(),
-    keepalive: true
-  }).catch(() => {
-    scoreSent = false;
-    pendingScorePayload = payload;
-    saveProgress();
-  });
+  postPayloadToSheet(pendingScorePayload, false);
 }
 window.addEventListener("online", retryPendingScore);
 
